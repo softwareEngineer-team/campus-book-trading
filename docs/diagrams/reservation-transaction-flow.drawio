@@ -1,0 +1,192 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="reservation-transaction-flow" name="教材预约交易主流程">
+    <mxGraphModel grid="1" gridSize="10" page="0" arrows="1" connect="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" value="开始" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rounded=1;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="985" y="53" width="230" height="54" />
+        </mxCell>
+        <mxCell id="form" value="卖家登录并填写教材信息" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rounded=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="920" y="195" width="360" height="60" />
+        </mxCell>
+        <mxCell id="publishCheck" value="发布信息是否有效？" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rhombus;perimeter=rhombusPerimeter;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="970" y="323" width="260" height="94" />
+        </mxCell>
+        <mxCell id="onSale" value="创建教材记录，状态为在售" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rounded=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="920" y="485" width="360" height="60" />
+        </mxCell>
+        <mxCell id="publishError" value="提示错误，保留已填写信息" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rounded=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1440" y="340" width="360" height="60" />
+        </mxCell>
+        <mxCell id="browse" value="① 买家浏览或搜索教材" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rounded=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="920" y="630" width="360" height="60" />
+        </mxCell>
+        <mxCell id="request" value="买家登录后提交预约" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rounded=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="920" y="775" width="360" height="60" />
+        </mxCell>
+        <mxCell id="requestCheck" value="是否符合预约条件？" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rhombus;perimeter=rhombusPerimeter;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="970" y="903" width="260" height="94" />
+        </mxCell>
+        <mxCell id="pending" value="创建待确认预约，教材保持在售&lt;br/&gt;同一本教材可有多条待确认预约" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rounded=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="920" y="1057" width="360" height="76" />
+        </mxCell>
+        <mxCell id="requestError" value="提示原因，不创建预约" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rounded=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1440" y="920" width="360" height="60" />
+        </mxCell>
+        <mxCell id="retry" value="符合条件后可回到①" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rounded=1;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1505" y="1068" width="230" height="54" />
+        </mxCell>
+        <mxCell id="handle" value="待确认预约如何处理？" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rhombus;perimeter=rhombusPerimeter;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="970" y="1193" width="260" height="94" />
+        </mxCell>
+        <mxCell id="buyerCancel" value="预约变为已取消，教材保持在售&lt;br/&gt;记录取消人、时间及选填原因" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rounded=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="400" y="1347" width="360" height="76" />
+        </mxCell>
+        <mxCell id="buyerEnd" value="本次预约结束" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rounded=1;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="465" y="1503" width="230" height="54" />
+        </mxCell>
+        <mxCell id="acceptCheck" value="预约仍有效且双方有权限？" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rhombus;perimeter=rhombusPerimeter;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="970" y="1338" width="260" height="94" />
+        </mxCell>
+        <mxCell id="confirm" value="预约变为已确认，教材变为已预约&lt;br/&gt;取消其他待确认预约并记录原因&lt;br/&gt;开放本次文字私聊，禁止新预约" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rounded=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="920" y="1480" width="360" height="101" />
+        </mxCell>
+        <mxCell id="acceptError" value="提示原因，本次确认未成功" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rounded=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1440" y="1500" width="360" height="60" />
+        </mxCell>
+        <mxCell id="acceptEnd" value="本次确认操作结束" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rounded=1;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1505" y="1648" width="230" height="54" />
+        </mxCell>
+        <mxCell id="reject" value="预约变为已拒绝，教材保持在售" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rounded=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1960" y="1355" width="360" height="60" />
+        </mxCell>
+        <mxCell id="rejectEnd" value="本次预约结束" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rounded=1;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2025" y="1503" width="230" height="54" />
+        </mxCell>
+        <mxCell id="chat" value="双方通过私聊协商线下交付" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rounded=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="920" y="1645" width="360" height="60" />
+        </mxCell>
+        <mxCell id="followUp" value="后续如何处理？" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rhombus;perimeter=rhombusPerimeter;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="970" y="1773" width="260" height="94" />
+        </mxCell>
+        <mxCell id="cancel" value="预约变为已取消&lt;br/&gt;记录取消人、时间及选填原因&lt;br/&gt;教材恢复在售，其他已取消预约不恢复&lt;br/&gt;关闭私聊发送权限，保留历史" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rounded=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="400" y="1902" width="360" height="126" />
+        </mxCell>
+        <mxCell id="cancelEnd" value="本次预约结束" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rounded=1;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="465" y="2083" width="230" height="54" />
+        </mxCell>
+        <mxCell id="finish" value="卖家确认完成&lt;br/&gt;预约变为已完成，教材变为已售出&lt;br/&gt;停止公开展示&lt;br/&gt;关闭私聊发送权限，保留历史" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rounded=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1440" y="1902" width="360" height="126" />
+        </mxCell>
+        <mxCell id="finishEnd" value="本次预约结束" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=16;rounded=1;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1505" y="2083" width="230" height="54" />
+        </mxCell>
+        <mxCell id="e1" value="" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="start" target="form" parent="1">
+          <mxGeometry as="geometry" x="0" relative="1" y="-12" />
+        </mxCell>
+        <mxCell id="e2" value="" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="form" target="publishCheck" parent="1">
+          <mxGeometry as="geometry" x="0" relative="1" y="-12" />
+        </mxCell>
+        <mxCell id="e3" value="是" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="publishCheck" target="onSale" parent="1">
+          <mxGeometry as="geometry" x="0" relative="1" y="-12" />
+        </mxCell>
+        <mxCell id="e4" value="否" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="publishCheck" target="publishError" parent="1">
+          <mxGeometry as="geometry" x="0" relative="1" y="-12" />
+        </mxCell>
+        <mxCell id="e5" value="" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=1;entryY=0.5;" edge="1" source="publishError" target="form" parent="1">
+          <mxGeometry as="geometry" x="0" relative="1" y="-12">
+            <Array as="points">
+              <mxPoint x="1620" y="225" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="onSale" target="browse" parent="1">
+          <mxGeometry as="geometry" x="0" relative="1" y="-12" />
+        </mxCell>
+        <mxCell id="e7" value="" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="browse" target="request" parent="1">
+          <mxGeometry as="geometry" x="0" relative="1" y="-12" />
+        </mxCell>
+        <mxCell id="e8" value="" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="request" target="requestCheck" parent="1">
+          <mxGeometry as="geometry" x="0" relative="1" y="-12" />
+        </mxCell>
+        <mxCell id="e9" value="是" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="requestCheck" target="pending" parent="1">
+          <mxGeometry as="geometry" x="0" relative="1" y="-12" />
+        </mxCell>
+        <mxCell id="e10" value="否" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="requestCheck" target="requestError" parent="1">
+          <mxGeometry as="geometry" x="0" relative="1" y="-12" />
+        </mxCell>
+        <mxCell id="e11" value="" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="requestError" target="retry" parent="1">
+          <mxGeometry as="geometry" x="0" relative="1" y="-12" />
+        </mxCell>
+        <mxCell id="e12" value="" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="pending" target="handle" parent="1">
+          <mxGeometry as="geometry" x="0" relative="1" y="-12" />
+        </mxCell>
+        <mxCell id="e13" value="买家取消" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.0;exitY=0.5;entryX=0.5;entryY=0;" edge="1" source="handle" target="buyerCancel" parent="1">
+          <mxGeometry as="geometry" x="-0.215" relative="1" y="12">
+            <Array as="points">
+              <mxPoint x="580" y="1240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="buyerCancel" target="buyerEnd" parent="1">
+          <mxGeometry as="geometry" x="0" relative="1" y="-12" />
+        </mxCell>
+        <mxCell id="e15" value="卖家接受" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="handle" target="acceptCheck" parent="1">
+          <mxGeometry as="geometry" x="0" relative="1" y="-12" />
+        </mxCell>
+        <mxCell id="e16" value="是" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="acceptCheck" target="confirm" parent="1">
+          <mxGeometry as="geometry" x="0" relative="1" y="-12" />
+        </mxCell>
+        <mxCell id="e17" value="否" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.5;entryX=0.5;entryY=0;" edge="1" source="acceptCheck" target="acceptError" parent="1">
+          <mxGeometry as="geometry" x="-0.228" relative="1" y="-12">
+            <Array as="points">
+              <mxPoint x="1620" y="1385" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" value="" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="acceptError" target="acceptEnd" parent="1">
+          <mxGeometry as="geometry" x="0" relative="1" y="-12" />
+        </mxCell>
+        <mxCell id="e19" value="卖家拒绝" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.5;entryX=0.5;entryY=0;" edge="1" source="handle" target="reject" parent="1">
+          <mxGeometry as="geometry" x="-0.112" relative="1" y="-12">
+            <Array as="points">
+              <mxPoint x="2140" y="1240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e20" value="" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="reject" target="rejectEnd" parent="1">
+          <mxGeometry as="geometry" x="0" relative="1" y="-12">
+            </mxGeometry>
+        </mxCell>
+        <mxCell id="e21" value="" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="confirm" target="chat" parent="1">
+          <mxGeometry as="geometry" x="0" relative="1" y="-12" />
+        </mxCell>
+        <mxCell id="e22" value="" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="chat" target="followUp" parent="1">
+          <mxGeometry as="geometry" x="0" relative="1" y="-12" />
+        </mxCell>
+        <mxCell id="e23" value="任一方正常取消" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.0;exitY=0.5;entryX=0.5;entryY=0;" edge="1" source="followUp" target="cancel" parent="1">
+          <mxGeometry as="geometry" x="-0.174" relative="1" y="12">
+            <Array as="points">
+              <mxPoint x="580" y="1820" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e24" value="" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="cancel" target="cancelEnd" parent="1">
+          <mxGeometry as="geometry" x="0" relative="1" y="-12" />
+        </mxCell>
+        <mxCell id="e25" value="双方完成线下交付及付款" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.5;entryX=0.5;entryY=0;" edge="1" source="followUp" target="finish" parent="1">
+          <mxGeometry as="geometry" x="-0.174" relative="1" y="-12">
+            <Array as="points">
+              <mxPoint x="1620" y="1820" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e26" value="" style="noEdgeStyle=1;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="finish" target="finishEnd" parent="1">
+          <mxGeometry as="geometry" x="0" relative="1" y="-12" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
