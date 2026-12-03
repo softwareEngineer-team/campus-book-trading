@@ -118,9 +118,9 @@
 
 系统总体用例图如下：
 
-![校园二手教材交易管理系统用例图](./use-case-diagram.svg)
+![校园二手教材交易管理系统用例图](./diagrams/use-case.svg)
 
-用例图可编辑源文件参见 [Draw.io 用例图](./use-case-diagram.drawio)。
+用例图可编辑源文件参见 [Draw.io 用例图](./diagrams/use-case.drawio)。
 
 各用例与功能需求、用户故事之间的对应关系见第7章需求追溯矩阵。
 
