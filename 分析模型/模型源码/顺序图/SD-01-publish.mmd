@@ -1,0 +1,27 @@
+sequenceDiagram
+    actor S as 卖家
+    participant A as 身份认证控制
+    participant C as 教材管理控制
+    participant L as 教材发布记录
+    participant P as 教材图片
+    S->>C: 提交教材信息及图片
+    C->>A: 检查正常账号及发布权限
+    A-->>C: 权限结果
+    alt 未登录或无权限
+        C-->>S: 拒绝发布
+    else 具备发布权限
+        C->>L: 校验必填字段和内容
+        C->>P: 校验封面、图片数量、格式及大小
+        alt 校验失败
+            C-->>S: 提示错误并保留填写内容
+        else 校验通过
+            C->>L: 创建发布记录（在售）
+            C->>P: 关联图片（含实物封面）
+            alt 保存成功
+                C-->>S: 发布成功，可公开浏览
+            else 保存失败
+                Note over C,P: 不保留不完整记录
+                C-->>S: 提示发布失败
+            end
+        end
+    end

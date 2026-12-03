@@ -1,0 +1,33 @@
+sequenceDiagram
+    actor P as 举报人
+    participant C as 平台治理控制
+    participant A as 身份认证控制
+    participant L as 教材发布记录
+    participant R as 预约
+    participant G as 举报
+    P->>C: 选择举报对象、违规类型并填写原因
+    C->>A: 检查正常账号及举报权限
+    alt 教材举报
+        C->>L: 核对教材存在且可访问、非本人教材
+        opt 非公开历史教材
+            C->>R: 核对历史交易参与资格
+        end
+    else 交易用户举报
+        C->>R: 核对预约关系及被举报人是交易对方
+    end
+    C->>G: 检查同一举报人对同一对象有无待处理举报
+    alt 无权限、对象非法、类型或原因缺失、重复举报
+        C-->>P: 拒绝并提示原因
+    else 合法提交
+        C->>G: 创建待处理举报，关联对象及预约（适用时）
+        alt 创建成功
+            Note over G,R: 不直接改变账号、教材或预约状态
+            C-->>P: 提交成功，可查看处理状态
+        else 创建失败或并发重复
+            C-->>P: 提示失败，不保留重复或不完整记录
+        end
+    end
+    opt 正常账号查看本人举报记录
+        C->>G: 按举报人权限查询状态及结果
+        C-->>P: 展示本人记录，不允许撤回
+    end

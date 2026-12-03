@@ -1,0 +1,28 @@
+sequenceDiagram
+    actor S as 卖家
+    participant C as 预约控制
+    participant A as 身份认证控制
+    participant R as 预约
+    participant L as 教材发布记录
+    participant N as 邮件通知控制
+    Note over S: 双方已自行线下交付及付款
+    S->>C: 确认交易完成
+    C->>A: 校验正常账号及卖家权限
+    C->>R: 检查预约归属及状态
+    C->>L: 检查关联教材状态
+    alt 已完成且有权操作
+        C-->>S: 保持原记录，不重复执行
+    else 非已确认状态或无权限或教材状态不合法
+        C-->>S: 拒绝操作
+    else 合法的已确认预约
+        C->>R: 更新为已完成
+        C->>L: 更新为已售出
+        alt 联动更新成功
+            Note over R,L: 关闭私聊发送；保留历史；教材停止公开展示
+            C-->>S: 完成成功，无须买家二次确认
+            C->>N: 通知买家
+        else 更新失败或并发冲突
+            Note over C,L: 不保留部分更新，保持合法一致状态
+            C-->>S: 提示操作失败
+        end
+    end

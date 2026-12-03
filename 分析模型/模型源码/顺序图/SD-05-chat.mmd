@@ -1,0 +1,37 @@
+sequenceDiagram
+    actor P as 买家或卖家
+    participant C as 私聊控制
+    participant A as 身份认证控制
+    participant R as 预约
+    participant U as 用户账号
+    participant M as 聊天消息
+    P->>C: 打开私聊或发送文字
+    C->>A: 检查登录及正常账号
+    C->>R: 检查预约参与关系、当前状态及确认时间
+    alt 非参与者、封禁账号或确认时间为空
+        C-->>P: 拒绝访问及发送
+    else 确认时间非空且当前已取消或已完成
+        C->>M: 查询对应预约的历史消息
+        M-->>C: 历史消息
+        C-->>P: 仅允许查看，禁止发送
+    else 预约已确认且当前账号正常
+        C->>M: 查询已有消息
+        M-->>C: 历史消息
+        C-->>P: 展示聊天记录及未读提示
+        opt 用户发送文字
+            C->>R: 再次检查预约及发送权限
+            C->>U: 核对交易双方账号正常
+            alt 预约仍已确认且双方正常
+                C->>M: 保存发送者、内容和时间
+                alt 保存成功
+                    C-->>P: 展示已发送消息
+                    Note over C,M: 对方自动获取新消息及站内未读提示
+                else 发送失败
+                    C-->>P: 提示发送失败
+                end
+            else 预约已结束或权限变化
+                C-->>P: 拒绝发送
+            end
+        end
+    end
+    Note over C,R: 私聊不改变预约和教材状态，不逐条发送邮件
