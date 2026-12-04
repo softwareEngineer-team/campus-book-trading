@@ -1,0 +1,59 @@
+classDiagram
+direction TB
+class ReservationControl[预约控制] {
+  <<control>>
+  +发起预约()
+  +处理预约()
+  +查询预约()
+  +取消预约()
+  +确认完成()
+}
+class ChatControl[私聊控制] {
+  <<control>>
+  +发送消息()
+  +查询历史()
+  +检查私聊权限()
+}
+class Reservation[预约] {
+  <<entity>>
+  预约状态
+  申请时间
+  确认时间
+  取消原因
+  +确认()
+  +拒绝()
+  +取消()
+  +完成()
+  +曾确认()
+}
+class ChatMessage[聊天消息] {
+  <<entity>>
+  内容
+  发送时间
+  未读状态
+  +标记已读()
+}
+class TextbookListing[教材发布记录] {
+  <<entity>>
+}
+class User[用户账号] {
+  <<entity>>
+}
+TextbookListing "1" -- "0..*" Reservation : 对应
+User "1" -- "0..*" Reservation : 买家
+Reservation "1" -- "0..*" ChatMessage : 绑定
+User "1" -- "0..*" ChatMessage : 发送
+ReservationControl ..> Reservation : 管理
+ChatControl ..> ChatMessage : 收发
+ChatControl ..> Reservation : 检查私聊权限
+style ReservationControl fill:#EDF7F1,stroke:#76A78B,color:#202B38
+style ChatControl fill:#EDF7F1,stroke:#76A78B,color:#202B38
+style Reservation fill:#EDF5FC,stroke:#6E99BC,color:#202B38
+style ChatMessage fill:#EDF5FC,stroke:#6E99BC,color:#202B38
+style TextbookListing fill:#F4F5F7,stroke:#9AA4B2,color:#202B38
+style User fill:#F4F5F7,stroke:#9AA4B2,color:#202B38
+%% User 详见 CL-04，TextbookListing 详见 CL-01。
+%% 每条预约有一名买家和一名卖家；卖家由对应教材发布者唯一确定（派生关联，省略重复连线），买卖双方不同。
+%% 每教材最多一条已确认预约；每买家对同一教材最多一条有效预约，校验和创建一致。
+%% 首次确认写入确认时间，结束后保留。
+%% 仅已确认且双方账号正常时允许发送消息；历史私聊须曾确认且具有访问权限。

@@ -1,0 +1,51 @@
+sequenceDiagram
+    actor D as 管理员
+    participant C as 平台治理控制
+    participant A as 身份认证控制
+    participant G as 举报
+    participant R as 预约
+    participant H as 聊天消息
+    participant M as 管理操作记录
+    participant N as 邮件通知控制
+    D->>C: 查看待处理举报并核实
+    C->>A: 校验管理员权限
+    C->>G: 获取举报对象、类型、原因及状态
+    alt 无权限或举报不可处理
+        C-->>D: 拒绝处理
+    else 具备权限且举报待处理
+        opt 举报涉及相关预约且核实需查阅聊天
+            C->>R: 核对举报与预约关联
+            alt 属于当前举报的相关聊天
+                C->>H: 只读查询对应预约聊天
+                H-->>C: 相关记录
+            else 无关预约
+                C-->>D: 拒绝访问聊天
+            end
+        end
+        D->>C: 提交核实结果
+        alt 违规成立
+            Note over C,M: 根据实际情况执行管理措施；措施成功后才记录处理结果，已结束交易不改写
+            opt 需违规下架教材
+                C->>C: 按 SD-09 执行违规下架业务联动
+            end
+            opt 需取消违规预约
+                C->>C: 按 SD-12 执行违规预约取消业务联动
+            end
+            opt 需封禁账号
+                C->>C: 按 SD-08 执行封禁业务联动
+            end
+            C->>G: 管理措施成功后记录违规成立并设为已处理
+        else 违规不成立
+            C->>G: 记录违规不成立并设为已处理
+            Note over C,G: 不改变交易或账号状态
+        end
+        C->>M: 记录举报处理操作
+        alt 处理成功
+            C-->>D: 返回处理结果
+            C->>N: 通知举报人；管理措施通知按对应规则发送，不重复发送
+        else 处理异常
+            Note over C,M: 联动不得保留部分错误状态
+            C-->>D: 提示失败
+        end
+    end
+    Note over G,N: 多条举报可集中核实但分别记录；不向被举报人公开举报人身份

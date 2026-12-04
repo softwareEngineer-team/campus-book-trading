@@ -1,0 +1,38 @@
+sequenceDiagram
+    actor S as 卖家
+    participant C as 预约控制
+    participant A as 身份认证控制
+    participant U as 用户账号
+    participant L as 教材发布记录
+    participant R as 预约（目标及其他记录）
+    participant N as 邮件通知控制
+    S->>C: 接受或拒绝预约
+    C->>A: 校验卖家身份及处理权限
+    C->>L: 检查本人教材及当前状态
+    C->>R: 检查预约待确认状态
+    C->>U: 接受预约时核对双方账号正常
+    alt 无权限或状态不合法
+        C-->>S: 拒绝操作，状态不变
+    else 拒绝待确认预约
+        C->>R: 更新为已拒绝
+        alt 更新成功
+            C-->>S: 拒绝成功，教材状态不变
+            C->>N: 通知对应买家
+        else 更新失败
+            C-->>S: 提示失败，原状态不变
+        end
+    else 接受待确认预约
+        Note over C,R: 检查与联动更新须保证一致性；同一教材最多一条已确认预约
+        C->>R: 确认目标预约并写入确认时间
+        C->>L: 更新教材为已预约
+        C->>R: 自动取消其他待确认预约并记录原因
+        alt 联动更新全部成功
+            Note over L,R: 已确认预约开放私聊；被取消预约不开放私聊
+            C-->>S: 确认成功
+            C->>N: 通知确认买家及其他被取消的买家（含受影响参与者）
+        else 并发冲突或更新异常
+            Note over C,R: 不保留部分更新；保留合法的一致状态
+            C-->>S: 提示操作未成功
+        end
+    end
+    Note over C,N: 邮件发送失败不撤销已成功的业务操作
