@@ -1,6 +1,6 @@
 classDiagram
 direction TB
-class ModerationControl[平台治理控制] {
+class ModerationControl["平台治理控制"] {
   <<control>>
   +提交举报()
   +核实举报()
@@ -9,7 +9,7 @@ class ModerationControl[平台治理控制] {
   +封禁或解封()
   +查询管理记录()
 }
-class Report[举报] {
+class Report["举报"] {
   <<entity>>
   违规类型
   举报原因
@@ -17,7 +17,7 @@ class Report[举报] {
   处理结果
   +记录处理结果()
 }
-class BanRecord[封禁记录] {
+class BanRecord["封禁记录"] {
   <<entity>>
   原因
   开始时间
@@ -25,20 +25,20 @@ class BanRecord[封禁记录] {
   解除记录
   +记录解除()
 }
-class ModerationRecord[管理操作记录] {
+class ModerationRecord["管理操作记录"] {
   <<entity>>
   操作类型
   操作对象
   操作时间
   原因
 }
-class User[用户账号] {
+class User["用户账号"] {
   <<entity>>
 }
-class TextbookListing[教材发布记录] {
+class TextbookListing["教材发布记录"] {
   <<entity>>
 }
-class Reservation[预约] {
+class Reservation["预约"] {
   <<entity>>
 }
 User "1" -- "0..*" Report : 举报人

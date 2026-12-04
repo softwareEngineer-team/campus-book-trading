@@ -1,6 +1,6 @@
 classDiagram
 direction TB
-class ReservationControl[预约控制] {
+class ReservationControl["预约控制"] {
   <<control>>
   +发起预约()
   +处理预约()
@@ -8,13 +8,13 @@ class ReservationControl[预约控制] {
   +取消预约()
   +确认完成()
 }
-class ChatControl[私聊控制] {
+class ChatControl["私聊控制"] {
   <<control>>
   +发送消息()
   +查询历史()
   +检查私聊权限()
 }
-class Reservation[预约] {
+class Reservation["预约"] {
   <<entity>>
   预约状态
   申请时间
@@ -26,17 +26,17 @@ class Reservation[预约] {
   +完成()
   +曾确认()
 }
-class ChatMessage[聊天消息] {
+class ChatMessage["聊天消息"] {
   <<entity>>
   内容
   发送时间
   未读状态
   +标记已读()
 }
-class TextbookListing[教材发布记录] {
+class TextbookListing["教材发布记录"] {
   <<entity>>
 }
-class User[用户账号] {
+class User["用户账号"] {
   <<entity>>
 }
 TextbookListing "1" -- "0..*" Reservation : 对应
