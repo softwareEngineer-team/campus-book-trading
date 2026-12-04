@@ -116,3 +116,7 @@ Campus Second-hand Textbook Exchange System
 - 通过GitHub Actions逐步建立自动化测试流程。
 - 两轮迭代之间至少调整一次结对或代码评审对象。
 - AI辅助生成的重要成果需要人工检查与验证，并记录使用情况。
+
+## 9. 分析模型
+
+类图、状态图、顺序图统一放在 [models/](models/README.md)。打开该目录说明可找到模型源码、图片和需求追溯矩阵。
