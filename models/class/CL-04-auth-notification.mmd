@@ -1,6 +1,6 @@
 classDiagram
 direction LR
-class User[用户账号] {
+class User["用户账号"] {
   <<entity>>
   邮箱
   用户名
@@ -10,7 +10,7 @@ class User[用户账号] {
   +封禁()
   +解除封禁()
 }
-class EmailVerification[邮箱验证记录] {
+class EmailVerification["邮箱验证记录"] {
   <<entity>>
   邮箱
   用途
@@ -18,13 +18,13 @@ class EmailVerification[邮箱验证记录] {
   +验证验证码()
   +标记已使用()
 }
-class NotificationRecord[通知记录] {
+class NotificationRecord["通知记录"] {
   <<entity>>
   事件类型
   发送处理结果
   +记录发送结果()
 }
-class AuthenticationControl[身份认证控制] {
+class AuthenticationControl["身份认证控制"] {
   <<control>>
   +申请验证码()
   +注册()
@@ -33,7 +33,7 @@ class AuthenticationControl[身份认证控制] {
   +重置密码()
   +检查权限()
 }
-class NotificationControl[邮件通知控制] {
+class NotificationControl["邮件通知控制"] {
   <<control>>
   +发送验证邮件()
   +发送业务通知()

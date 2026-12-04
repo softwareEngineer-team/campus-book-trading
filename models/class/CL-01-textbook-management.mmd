@@ -1,18 +1,18 @@
 classDiagram
 direction LR
-class TextbookSearchControl[教材检索控制] {
+class TextbookSearchControl["教材检索控制"] {
   <<control>>
   +检索与筛选()
   +查询详情()
   +查询定价参考()
 }
-class TextbookManagementControl[教材管理控制] {
+class TextbookManagementControl["教材管理控制"] {
   <<control>>
   +发布教材()
   +编辑教材()
   +下架或标记售出()
 }
-class TextbookListing[教材发布记录] {
+class TextbookListing["教材发布记录"] {
   <<entity>>
   教材名称
   价格
@@ -21,13 +21,13 @@ class TextbookListing[教材发布记录] {
   +更新信息()
   +转换状态()
 }
-class TextbookPhoto[教材图片] {
+class TextbookPhoto["教材图片"] {
   <<entity>>
   图片引用
   图片类型
   +校验图片()
 }
-class User[用户账号] {
+class User["用户账号"] {
   <<entity>>
 }
 User "1" -- "0..*" TextbookListing : 发布
