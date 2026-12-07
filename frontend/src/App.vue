@@ -1,148 +1,75 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { ApiError } from './api/http'
-import { getSystemStatus, type SystemStatus } from './api/system'
+import { ref, watch } from 'vue'
+import { RouterLink, RouterView, useRoute } from 'vue-router'
+import AppIcon from './components/AppIcon.vue'
 
-const loading = ref(false)
-const status = ref<SystemStatus | null>(null)
-const errorMessage = ref('')
-const requestId = ref<string | null>(null)
-
-async function checkSystem() {
-  loading.value = true
-  status.value = null
-  errorMessage.value = ''
-  requestId.value = null
-
-  try {
-    status.value = await getSystemStatus()
-  } catch (error) {
-    if (error instanceof ApiError) {
-      errorMessage.value = error.message
-      requestId.value = error.requestId
-    } else {
-      errorMessage.value = '发生未知错误，请重试'
-    }
-  } finally {
-    loading.value = false
-  }
-}
+const route = useRoute()
+const menuOpen = ref(false)
+watch(
+  () => route.fullPath,
+  () => {
+    menuOpen.value = false
+  },
+)
+const navigation = [
+  { to: '/', label: '教材广场' },
+  { to: '/me/listings', label: '我的教材' },
+  { to: '/me/reservations', label: '我的预约' },
+  { to: '/me/reports', label: '我的举报' },
+]
 </script>
 
 <template>
-  <main class="page">
-    <header>
-      <h1>You did it!</h1>
-      <p>校园图书交易平台 · 开发环境验证</p>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="container header-inner">
+        <RouterLink to="/" class="brand" aria-label="拾页，返回教材广场"
+          ><span class="brand-mark"><AppIcon name="book" :size="24" /></span
+          ><span class="brand-wordmark">拾页<span>校园二手教材</span></span></RouterLink
+        >
+        <nav class="desktop-navigation" aria-label="主导航">
+          <RouterLink v-for="item in navigation" :key="item.to" :to="item.to">{{
+            item.label
+          }}</RouterLink>
+        </nav>
+        <div class="header-actions">
+          <RouterLink to="/login" class="login-link"
+            ><AppIcon name="user" :size="17" /><span>登录 / 注册</span></RouterLink
+          ><RouterLink to="/publish" class="button button-primary button-small"
+            ><AppIcon name="plus" :size="17" />发布教材</RouterLink
+          ><button
+            class="icon-button mobile-menu-button"
+            type="button"
+            aria-label="切换导航菜单"
+            aria-controls="mobile-navigation"
+            :aria-expanded="menuOpen"
+            @click="menuOpen = !menuOpen"
+          >
+            <AppIcon :name="menuOpen ? 'close' : 'filter'" />
+          </button>
+        </div>
+      </div>
+      <nav v-if="menuOpen" id="mobile-navigation" class="mobile-navigation" aria-label="移动端导航">
+        <RouterLink v-for="item in navigation" :key="item.to" :to="item.to">{{
+          item.label
+        }}</RouterLink>
+      </nav>
     </header>
-
-    <section class="card" :aria-busy="loading">
-      <h2>系统连接检查</h2>
-      <p class="description">
-        检查前端是否能够通过后端接口访问数据库。
-      </p>
-
-      <button type="button" :disabled="loading" @click="checkSystem">
-        {{ loading ? '检查中…' : '检查连接' }}
-      </button>
-
-      <div aria-live="polite">
-        <dl v-if="status" class="status">
-          <div>
-            <dt>后端状态</dt>
-            <dd>{{ status.application }}</dd>
-          </div>
-          <div>
-            <dt>数据库状态</dt>
-            <dd>{{ status.database }}</dd>
-          </div>
-        </dl>
+    <main id="main-content" class="site-main"><RouterView /></main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <RouterLink to="/" class="footer-brand">拾页 <span>SHIYE</span></RouterLink>
+          <p>让知识流转，让好书再出发。</p>
+        </div>
+        <div class="footer-right">
+          <span>校园内交易 · 线下交接付款</span>
+          <nav aria-label="参考与工具">
+            <RouterLink to="/reference">组件与样式参考</RouterLink
+            ><RouterLink to="/system/status">系统连接检查</RouterLink>
+          </nav>
+        </div>
       </div>
-
-      <div v-if="errorMessage" class="error" role="alert">
-        <p>{{ errorMessage }}</p>
-        <p v-if="requestId" class="request-id">
-          请求编号：{{ requestId }}
-        </p>
-      </div>
-    </section>
-  </main>
+    </footer>
+  </div>
 </template>
-
-<style scoped>
-.page {
-  max-width: 720px;
-  margin: 64px auto;
-  padding: 0 24px;
-  color: #1f2937;
-  font-family: system-ui, sans-serif;
-}
-
-header {
-  margin-bottom: 32px;
-}
-
-header p,
-.description {
-  color: #64748b;
-  line-height: 1.6;
-}
-
-.card {
-  padding: 28px;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  background: #ffffff;
-}
-
-h2 {
-  margin-top: 0;
-}
-
-button {
-  padding: 10px 20px;
-  border: 0;
-  border-radius: 6px;
-  background: #2563eb;
-  color: #ffffff;
-  font: inherit;
-  cursor: pointer;
-}
-
-button:hover:not(:disabled) {
-  background: #1d4ed8;
-}
-
-button:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
-
-.status {
-  margin: 24px 0 0;
-}
-
-.status > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 12px 0;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.status dd {
-  margin: 0;
-  color: #15803d;
-  font-weight: 600;
-}
-
-.error {
-  margin-top: 20px;
-  color: #b91c1c;
-}
-
-.request-id {
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-</style>
