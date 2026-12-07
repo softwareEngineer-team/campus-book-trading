@@ -1,0 +1,3 @@
+spring:
+  datasource:
+    password: replace_with_your_local_password
