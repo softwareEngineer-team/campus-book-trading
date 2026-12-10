@@ -4,7 +4,7 @@ title: 类图
 classDiagram
 direction LR
 %% 17个分析类：10个实体类、7个控制类。与手工排版SVG为同一模型。
-class AuthenticationControl[身份认证控制] {
+class AuthenticationControl["身份认证控制"] {
   <<control>>
   +申请验证码()
   +注册()
@@ -13,7 +13,7 @@ class AuthenticationControl[身份认证控制] {
   +退出()
   +检查权限()
 }
-class EmailVerification[邮箱验证记录] {
+class EmailVerification["邮箱验证记录"] {
   <<entity>>
   邮箱
   验证用途
@@ -21,7 +21,7 @@ class EmailVerification[邮箱验证记录] {
   +验证()
   +标记已使用()
 }
-class User[用户账号] {
+class User["用户账号"] {
   <<entity>>
   邮箱
   用户名
@@ -31,32 +31,32 @@ class User[用户账号] {
   +封禁()
   +解除封禁()
 }
-class NotificationControl[邮件通知控制] {
+class NotificationControl["邮件通知控制"] {
   <<control>>
   +发送验证邮件()
   +发送业务通知()
 }
-class NotificationRecord[通知记录] {
+class NotificationRecord["通知记录"] {
   <<entity>>
   事件类型
   发送结果
   +记录发送结果()
 }
-class TextbookSearchControl[教材检索控制] {
+class TextbookSearchControl["教材检索控制"] {
   <<control>>
   +检索()
   +筛选()
   +查询详情()
   +查询定价参考()
 }
-class TextbookManagementControl[教材管理控制] {
+class TextbookManagementControl["教材管理控制"] {
   <<control>>
   +发布教材()
   +编辑教材()
   +下架()
   +标记售出()
 }
-class TextbookListing[教材发布记录] {
+class TextbookListing["教材发布记录"] {
   <<entity>>
   教材名称
   出版社
@@ -66,20 +66,20 @@ class TextbookListing[教材发布记录] {
   +更新信息()
   +转换状态()
 }
-class TextbookPhoto[教材图片] {
+class TextbookPhoto["教材图片"] {
   <<entity>>
   图片引用
   图片类型
   +校验图片()
 }
-class ReservationControl[预约控制] {
+class ReservationControl["预约控制"] {
   <<control>>
   +发起预约()
   +处理预约()
   +取消预约()
   +确认交易完成()
 }
-class Reservation[预约] {
+class Reservation["预约"] {
   <<entity>>
   预约状态
   申请时间
@@ -91,20 +91,20 @@ class Reservation[预约] {
   +完成()
   +曾确认()
 }
-class ChatMessage[聊天消息] {
+class ChatMessage["聊天消息"] {
   <<entity>>
   内容
   发送时间
   未读状态
   +标记已读()
 }
-class ChatControl[私聊控制] {
+class ChatControl["私聊控制"] {
   <<control>>
   +发送消息()
   +查询历史()
   +检查私聊权限()
 }
-class ModerationControl[平台治理控制] {
+class ModerationControl["平台治理控制"] {
   <<control>>
   +提交举报()
   +核实举报()
@@ -114,7 +114,7 @@ class ModerationControl[平台治理控制] {
   +解封()
   +查询管理记录()
 }
-class Report[举报] {
+class Report["举报"] {
   <<entity>>
   违规类型
   举报原因
@@ -122,7 +122,7 @@ class Report[举报] {
   处理结果
   +记录处理结果()
 }
-class BanRecord[封禁记录] {
+class BanRecord["封禁记录"] {
   <<entity>>
   原因
   开始时间
@@ -130,7 +130,7 @@ class BanRecord[封禁记录] {
   解除记录
   +记录解除()
 }
-class ModerationRecord[管理操作记录] {
+class ModerationRecord["管理操作记录"] {
   <<entity>>
   操作类型
   操作对象
