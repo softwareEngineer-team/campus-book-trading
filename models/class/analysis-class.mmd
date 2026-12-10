@@ -1,0 +1,189 @@
+---
+title: 类图
+---
+classDiagram
+direction LR
+%% 17个分析类：10个实体类、7个控制类。与手工排版SVG为同一模型。
+class AuthenticationControl[身份认证控制] {
+  <<control>>
+  +申请验证码()
+  +注册()
+  +登录()
+  +重置密码()
+  +退出()
+  +检查权限()
+}
+class EmailVerification[邮箱验证记录] {
+  <<entity>>
+  邮箱
+  验证用途
+  有效状态
+  +验证()
+  +标记已使用()
+}
+class User[用户账号] {
+  <<entity>>
+  邮箱
+  用户名
+  角色
+  账号状态
+  +校验身份()
+  +封禁()
+  +解除封禁()
+}
+class NotificationControl[邮件通知控制] {
+  <<control>>
+  +发送验证邮件()
+  +发送业务通知()
+}
+class NotificationRecord[通知记录] {
+  <<entity>>
+  事件类型
+  发送结果
+  +记录发送结果()
+}
+class TextbookSearchControl[教材检索控制] {
+  <<control>>
+  +检索()
+  +筛选()
+  +查询详情()
+  +查询定价参考()
+}
+class TextbookManagementControl[教材管理控制] {
+  <<control>>
+  +发布教材()
+  +编辑教材()
+  +下架()
+  +标记售出()
+}
+class TextbookListing[教材发布记录] {
+  <<entity>>
+  教材名称
+  出版社
+  价格
+  成色
+  教材状态
+  +更新信息()
+  +转换状态()
+}
+class TextbookPhoto[教材图片] {
+  <<entity>>
+  图片引用
+  图片类型
+  +校验图片()
+}
+class ReservationControl[预约控制] {
+  <<control>>
+  +发起预约()
+  +处理预约()
+  +取消预约()
+  +确认交易完成()
+}
+class Reservation[预约] {
+  <<entity>>
+  预约状态
+  申请时间
+  确认时间
+  取消原因
+  +确认()
+  +拒绝()
+  +取消()
+  +完成()
+  +曾确认()
+}
+class ChatMessage[聊天消息] {
+  <<entity>>
+  内容
+  发送时间
+  未读状态
+  +标记已读()
+}
+class ChatControl[私聊控制] {
+  <<control>>
+  +发送消息()
+  +查询历史()
+  +检查私聊权限()
+}
+class ModerationControl[平台治理控制] {
+  <<control>>
+  +提交举报()
+  +核实举报()
+  +违规下架()
+  +取消违规预约()
+  +封禁()
+  +解封()
+  +查询管理记录()
+}
+class Report[举报] {
+  <<entity>>
+  违规类型
+  举报原因
+  举报状态
+  处理结果
+  +记录处理结果()
+}
+class BanRecord[封禁记录] {
+  <<entity>>
+  原因
+  开始时间
+  结束时间
+  解除记录
+  +记录解除()
+}
+class ModerationRecord[管理操作记录] {
+  <<entity>>
+  操作类型
+  操作对象
+  操作时间
+  原因
+}
+%% 实体关联
+User "1" -- "0..*" NotificationRecord : 接收
+User "1" -- "0..*" TextbookListing : 发布
+TextbookListing "1" *-- "1..6" TextbookPhoto : 包含
+TextbookListing "1" -- "0..*" Reservation : 对应
+User "1" -- "0..*" Reservation : 买家
+User "1" -- "0..*" ChatMessage : 发送
+Reservation "1" -- "0..*" ChatMessage : 绑定
+TextbookListing "0..1" -- "0..*" Report : 被举报教材
+Reservation "0..1" -- "0..*" Report : 关联预约
+User "1" -- "0..*" Report : 举报人
+User "0..1" -- "0..*" Report : 被举报用户
+User "1" -- "0..*" BanRecord : 被封禁用户
+User "1" -- "0..*" ModerationRecord : 操作管理员
+%% 主要控制依赖；跨业务协作以核心约束补充，避免图中连线重复。
+AuthenticationControl ..> EmailVerification : 验证码校验
+AuthenticationControl ..> User : 认证与权限
+AuthenticationControl ..> NotificationControl : 请求邮件
+NotificationControl ..> NotificationRecord : 记录
+TextbookSearchControl ..> TextbookListing : 查询
+TextbookManagementControl ..> TextbookListing : 维护
+ReservationControl ..> Reservation : 管理预约
+ChatControl ..> Reservation : 校验私聊权限
+ChatControl ..> ChatMessage : 收发
+ModerationControl ..> Report : 核实
+%% 核心约束（与SVG底部说明对应）
+%% 身份认证与通知：学校邮箱验证；按角色及账号状态校验权限；密码带盐安全哈希；业务邮件失败不撤销成功操作。
+%% 邮箱验证记录可在账号注册之前存在，按邮箱和用途校验。通知记录表示业务通知发送结果。
+%% 教材管理：每条发布记录对应一本实物；图片1～6张且含实物封面；已售出或下架不可重新上架；非公开详情按身份及预约关系授权。
+%% 预约交易：卖家由教材发布者唯一确定，且与买家不同；同一教材最多一条已确认预约；同一买家对同一教材最多一条有效预约，联动更新保证一致。
+%% 确认时间首次确认写入、可空且结束后保留；待确认和已确认不自动超时。仅已确认且双方账号正常时允许发送，结束后曾确认且有权限的参与者可查看历史；不支持消息撤回。
+%% 平台治理：举报对象为教材或交易用户（二选一）；举报用户必须关联对应预约；治理控制维护封禁及管理记录，协调教材和预约状态联动；解封不恢复原业务状态。
+%% 按领域着色（SVG同色系）。同一User在SVG治理区重复绘制，仅为视觉引用。
+style AuthenticationControl fill:#edf3f8,stroke:#8fa8ba,color:#213748
+style EmailVerification fill:#edf3f8,stroke:#8fa8ba,color:#213748
+style User fill:#edf3f8,stroke:#8fa8ba,color:#213748
+style NotificationControl fill:#edf3f8,stroke:#8fa8ba,color:#213748
+style NotificationRecord fill:#edf3f8,stroke:#8fa8ba,color:#213748
+style TextbookSearchControl fill:#edf6f1,stroke:#8eae9e,color:#213748
+style TextbookManagementControl fill:#edf6f1,stroke:#8eae9e,color:#213748
+style TextbookListing fill:#edf6f1,stroke:#8eae9e,color:#213748
+style TextbookPhoto fill:#edf6f1,stroke:#8eae9e,color:#213748
+style ReservationControl fill:#faf4e8,stroke:#c0ad86,color:#213748
+style Reservation fill:#faf4e8,stroke:#c0ad86,color:#213748
+style ChatMessage fill:#faf4e8,stroke:#c0ad86,color:#213748
+style ChatControl fill:#faf4e8,stroke:#c0ad86,color:#213748
+style ModerationControl fill:#f7edf4,stroke:#b79aae,color:#213748
+style Report fill:#f7edf4,stroke:#b79aae,color:#213748
+style BanRecord fill:#f7edf4,stroke:#b79aae,color:#213748
+style ModerationRecord fill:#f7edf4,stroke:#b79aae,color:#213748

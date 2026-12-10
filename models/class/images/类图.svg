@@ -1,0 +1,297 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1135" viewBox="0 0 1920 1135">
+<desc>对应 analysis-class.mmd。手工排版，类框合并展示同类属性与操作；治理区用户账号为同一User的视觉引用。邮箱验证可先于账号注册。确认时间首次确认写入、可空且结束后保留。仅已确认且双方账号正常时可发送私聊；结束后曾确认且有权限的参与者可查看历史。不支持消息撤回。卖家与买家不同。</desc><defs><marker id="open" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#607b8d" stroke-width="1.4"/></marker><marker id="diamond" markerWidth="13" markerHeight="8" refX="1" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,4 L6,0 L12,4 L6,8 Z" fill="#526b7b"/></marker></defs>
+<rect x="0" y="0" width="1920" height="1135" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="960.0" y="39" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="#213748">类图</text>
+<polyline points="170,238 170,322" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round"/>
+<polyline points="170,238 170,322" fill="none" stroke="#607b8d" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="208" y="283" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">验证码校验</text>
+<text x="208" y="283" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="#476274">验证码校验</text>
+<polyline points="293,160 466,160 466,322" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round"/>
+<polyline points="293,160 466,160 466,322" fill="none" stroke="#607b8d" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="405" y="151" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">认证与权限</text>
+<text x="405" y="151" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="#476274">认证与权限</text>
+<polyline points="435,488 435,675" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round"/>
+<polyline points="435,488 435,675" fill="none" stroke="#607b8d" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="475" y="588" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">接收</text>
+<text x="475" y="588" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="#476274">接收</text>
+<text x="449" y="507" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">1</text>
+<text x="449" y="507" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">1</text>
+<text x="457" y="668" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">0..*</text>
+<text x="457" y="668" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">0..*</text>
+<polyline points="293,720 355,720" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round"/>
+<polyline points="293,720 355,720" fill="none" stroke="#607b8d" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="323" y="711" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">记录</text>
+<text x="323" y="711" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="#476274">记录</text>
+<polyline points="48,179 24,179 24,723 48,723" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round"/>
+<polyline points="48,179 24,179 24,723 48,723" fill="none" stroke="#607b8d" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="34" y="604" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="start" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">请求邮件</text>
+<text x="34" y="604" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="start" fill="#476274">请求邮件</text>
+<polyline points="590,399 680,399" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round"/>
+<polyline points="590,399 680,399" fill="none" stroke="#607b8d" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="635" y="390" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">发布</text>
+<text x="635" y="390" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="#476274">发布</text>
+<text x="602" y="418" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">1</text>
+<text x="602" y="418" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">1</text>
+<text x="663" y="418" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">0..*</text>
+<text x="663" y="418" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">0..*</text>
+<polyline points="780,214 780,322" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round"/>
+<polyline points="780,214 780,322" fill="none" stroke="#607b8d" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="813" y="271" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">查询</text>
+<text x="813" y="271" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="#476274">查询</text>
+<polyline points="1020,214 1020,259 893,259 893,322" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round"/>
+<polyline points="1020,214 1020,259 893,259 893,322" fill="none" stroke="#607b8d" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="960" y="250" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">维护</text>
+<text x="960" y="250" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="#476274">维护</text>
+<polyline points="812,500 812,675" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round"/>
+<polyline points="812,500 812,675" fill="none" stroke="#607b8d" stroke-width="1.5" stroke-linejoin="round" marker-start="url(#diamond)"/>
+<text x="850" y="585" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">包含</text>
+<text x="850" y="585" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="#476274">包含</text>
+<text x="827" y="520" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">1</text>
+<text x="827" y="520" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">1</text>
+<text x="832" y="666" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">1..6</text>
+<text x="832" y="666" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">1..6</text>
+<polyline points="945,399 1040,399" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round"/>
+<polyline points="945,399 1040,399" fill="none" stroke="#607b8d" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="992" y="390" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">对应</text>
+<text x="992" y="390" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="#476274">对应</text>
+<text x="956" y="418" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">1</text>
+<text x="956" y="418" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">1</text>
+<text x="1022" y="418" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">0..*</text>
+<text x="1022" y="418" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">0..*</text>
+<polyline points="550,488 550,552 1100,552 1100,518" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round"/>
+<polyline points="550,488 550,552 1100,552 1100,518" fill="none" stroke="#607b8d" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="650" y="542" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">买家</text>
+<text x="650" y="542" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="#476274">买家</text>
+<text x="562" y="506" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">1</text>
+<text x="562" y="506" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">1</text>
+<text x="1120" y="535" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">0..*</text>
+<text x="1120" y="535" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">0..*</text>
+<polyline points="515,488 515,620 1080,620 1080,675" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round"/>
+<polyline points="515,488 515,620 1080,620 1080,675" fill="none" stroke="#607b8d" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="635" y="610" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">发送</text>
+<text x="635" y="610" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="#476274">发送</text>
+<text x="529" y="506" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">1</text>
+<text x="529" y="506" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">1</text>
+<text x="1102" y="667" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">0..*</text>
+<text x="1102" y="667" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">0..*</text>
+<polyline points="1215,518 1215,675" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round"/>
+<polyline points="1215,518 1215,675" fill="none" stroke="#607b8d" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1246" y="597" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">绑定</text>
+<text x="1246" y="597" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="#476274">绑定</text>
+<text x="1230" y="537" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">1</text>
+<text x="1230" y="537" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">1</text>
+<text x="1237" y="667" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">0..*</text>
+<text x="1237" y="667" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">0..*</text>
+<polyline points="1365,244 1365,288 1220,288 1220,322" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round"/>
+<polyline points="1365,244 1365,288 1220,288 1220,322" fill="none" stroke="#607b8d" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="1303" y="303" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">管理预约</text>
+<text x="1303" y="303" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="#476274">管理预约</text>
+<polyline points="1345,906 1320,906 1320,450 1300,450" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round"/>
+<polyline points="1345,906 1320,906 1320,450 1300,450" fill="none" stroke="#607b8d" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="1330" y="584" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="start" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">校验私聊权限</text>
+<text x="1330" y="584" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="start" fill="#476274">校验私聊权限</text>
+<polyline points="1100,852 1100,800" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round"/>
+<polyline points="1100,852 1100,800" fill="none" stroke="#607b8d" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="1141" y="831" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">收发</text>
+<text x="1141" y="831" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="#476274">收发</text>
+<polyline points="1580,352 1525,352 1525,270 930,270 930,322" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round"/>
+<polyline points="1580,352 1525,352 1525,270 930,270 930,322" fill="none" stroke="#607b8d" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1455" y="260" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">被举报教材</text>
+<text x="1455" y="260" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="#476274">被举报教材</text>
+<text x="1565" y="342" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">0..*</text>
+<text x="1565" y="342" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">0..*</text>
+<text x="944" y="313" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">0..1</text>
+<text x="944" y="313" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">0..1</text>
+<polyline points="1300,412 1580,412" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round"/>
+<polyline points="1300,412 1580,412" fill="none" stroke="#607b8d" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1440" y="402" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">关联预约</text>
+<text x="1440" y="402" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="#476274">关联预约</text>
+<text x="1322" y="430" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">0..1</text>
+<text x="1322" y="430" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">0..1</text>
+<text x="1560" y="430" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">0..*</text>
+<text x="1560" y="430" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">0..*</text>
+<polyline points="1720,264 1720,322" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round"/>
+<polyline points="1720,264 1720,322" fill="none" stroke="#607b8d" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="1753" y="298" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">核实</text>
+<text x="1753" y="298" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="#476274">核实</text>
+<polyline points="1645,472 1645,565" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round"/>
+<polyline points="1645,472 1645,565" fill="none" stroke="#607b8d" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1608" y="521" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">举报人</text>
+<text x="1608" y="521" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="#476274">举报人</text>
+<text x="1630" y="490" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">0..*</text>
+<text x="1630" y="490" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">0..*</text>
+<text x="1634" y="557" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">1</text>
+<text x="1634" y="557" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">1</text>
+<polyline points="1794,472 1794,565" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round"/>
+<polyline points="1794,472 1794,565" fill="none" stroke="#607b8d" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1841" y="521" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">被举报用户</text>
+<text x="1841" y="521" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="#476274">被举报用户</text>
+<text x="1815" y="490" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">0..*</text>
+<text x="1815" y="490" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">0..*</text>
+<text x="1816" y="557" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">0..1</text>
+<text x="1816" y="557" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">0..1</text>
+<polyline points="1665,625 1665,660 1555,660 1555,745" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round"/>
+<polyline points="1665,625 1665,660 1555,660 1555,745" fill="none" stroke="#607b8d" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1588" y="651" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">被封禁用户</text>
+<text x="1588" y="651" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="#476274">被封禁用户</text>
+<text x="1652" y="643" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">1</text>
+<text x="1652" y="643" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">1</text>
+<text x="1573" y="736" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">0..*</text>
+<text x="1573" y="736" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">0..*</text>
+<polyline points="1760,625 1760,745" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round"/>
+<polyline points="1760,625 1760,745" fill="none" stroke="#607b8d" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1811" y="689" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">操作管理员</text>
+<text x="1811" y="689" font-family="Noto Sans CJK SC,sans-serif" font-size="13" text-anchor="middle" fill="#476274">操作管理员</text>
+<text x="1773" y="642" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">1</text>
+<text x="1773" y="642" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">1</text>
+<text x="1780" y="736" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">0..*</text>
+<text x="1780" y="736" font-family="Noto Sans CJK SC,sans-serif" font-size="12" text-anchor="middle" fill="#476274">0..*</text>
+<rect x="48" y="104" width="245" height="134" fill="#edf3f8" stroke="#8fa6b7" stroke-width="1.25"/>
+<rect x="48" y="104" width="245" height="42" fill="#d9e6f0" stroke="#8fa6b7" stroke-width="1.0"/>
+<text x="170.5" y="119" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#526a7d">«control»</text>
+<text x="170.5" y="138" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#24394a">身份认证控制</text>
+<text x="58" y="167" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">申请验证码()</text>
+<text x="58" y="188" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">注册、登录、重置密码()</text>
+<text x="58" y="209" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">退出及检查权限()</text>
+<rect x="48" y="322" width="245" height="119" fill="#edf3f8" stroke="#8fa6b7" stroke-width="1.25"/>
+<rect x="48" y="322" width="245" height="32" fill="#d9e6f0" stroke="#8fa6b7" stroke-width="1.0"/>
+<text x="170.5" y="344" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#24394a">邮箱验证记录</text>
+<text x="58" y="375" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">邮箱、验证用途</text>
+<text x="58" y="396" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">有效状态</text>
+<line x1="48" x2="293" y1="405" y2="405" stroke="#8fa6b7"/>
+<text x="58" y="422" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">验证及标记已使用()</text>
+<rect x="355" y="322" width="235" height="166" fill="#edf3f8" stroke="#8fa6b7" stroke-width="1.25"/>
+<rect x="355" y="322" width="235" height="32" fill="#d9e6f0" stroke="#8fa6b7" stroke-width="1.0"/>
+<text x="472.5" y="344" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#24394a">用户账号</text>
+<text x="365" y="375" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">邮箱、用户名</text>
+<text x="365" y="396" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">角色、账号状态</text>
+<line x1="355" x2="590" y1="405" y2="405" stroke="#8fa6b7"/>
+<text x="365" y="422" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">校验身份()</text>
+<text x="365" y="443" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">封禁及解除封禁()</text>
+<rect x="48" y="675" width="245" height="110" fill="#edf3f8" stroke="#8fa6b7" stroke-width="1.25"/>
+<rect x="48" y="675" width="245" height="42" fill="#d9e6f0" stroke="#8fa6b7" stroke-width="1.0"/>
+<text x="170.5" y="690" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#526a7d">«control»</text>
+<text x="170.5" y="709" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#24394a">邮件通知控制</text>
+<text x="58" y="738" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">发送验证邮件()</text>
+<text x="58" y="759" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">发送业务通知()</text>
+<rect x="355" y="675" width="235" height="105" fill="#edf3f8" stroke="#8fa6b7" stroke-width="1.25"/>
+<rect x="355" y="675" width="235" height="32" fill="#d9e6f0" stroke="#8fa6b7" stroke-width="1.0"/>
+<text x="472.5" y="697" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#24394a">通知记录</text>
+<text x="365" y="728" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">事件类型、发送结果</text>
+<line x1="355" x2="590" y1="737" y2="737" stroke="#8fa6b7"/>
+<text x="365" y="754" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">记录发送结果()</text>
+<rect x="650" y="104" width="260" height="110" fill="#edf6f1" stroke="#91aba0" stroke-width="1.25"/>
+<rect x="650" y="104" width="260" height="42" fill="#d9e9e2" stroke="#91aba0" stroke-width="1.0"/>
+<text x="780.0" y="119" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#526a7d">«control»</text>
+<text x="780.0" y="138" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#24394a">教材检索控制</text>
+<text x="660" y="167" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">检索、筛选及详情查询()</text>
+<text x="660" y="188" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">查询定价参考()</text>
+<rect x="950" y="104" width="260" height="110" fill="#edf6f1" stroke="#91aba0" stroke-width="1.25"/>
+<rect x="950" y="104" width="260" height="42" fill="#d9e9e2" stroke="#91aba0" stroke-width="1.0"/>
+<text x="1080.0" y="119" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#526a7d">«control»</text>
+<text x="1080.0" y="138" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#24394a">教材管理控制</text>
+<text x="960" y="167" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">发布及编辑教材()</text>
+<text x="960" y="188" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">下架或标记售出()</text>
+<rect x="680" y="322" width="265" height="178" fill="#edf6f1" stroke="#91aba0" stroke-width="1.25"/>
+<rect x="680" y="322" width="265" height="32" fill="#d9e9e2" stroke="#91aba0" stroke-width="1.0"/>
+<text x="812.5" y="344" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#24394a">教材发布记录</text>
+<text x="690" y="375" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">教材名称、出版社</text>
+<text x="690" y="396" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">价格、成色</text>
+<text x="690" y="417" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">教材状态</text>
+<line x1="680" x2="945" y1="426" y2="426" stroke="#91aba0"/>
+<text x="690" y="443" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">更新信息()</text>
+<text x="690" y="464" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">转换状态()</text>
+<rect x="680" y="675" width="265" height="100" fill="#edf6f1" stroke="#91aba0" stroke-width="1.25"/>
+<rect x="680" y="675" width="265" height="32" fill="#d9e9e2" stroke="#91aba0" stroke-width="1.0"/>
+<text x="812.5" y="697" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#24394a">教材图片</text>
+<text x="690" y="728" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">图片引用、图片类型</text>
+<line x1="680" x2="945" y1="737" y2="737" stroke="#91aba0"/>
+<text x="690" y="754" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">校验图片()</text>
+<rect x="1245" y="104" width="245" height="140" fill="#faf4e8" stroke="#b5a583" stroke-width="1.25"/>
+<rect x="1245" y="104" width="245" height="42" fill="#f1e5cc" stroke="#b5a583" stroke-width="1.0"/>
+<text x="1367.5" y="119" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#526a7d">«control»</text>
+<text x="1367.5" y="138" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#24394a">预约控制</text>
+<text x="1255" y="167" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">发起及处理预约()</text>
+<text x="1255" y="188" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">取消预约()</text>
+<text x="1255" y="209" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">确认交易完成()</text>
+<rect x="1040" y="322" width="260" height="196" fill="#faf4e8" stroke="#b5a583" stroke-width="1.25"/>
+<rect x="1040" y="322" width="260" height="32" fill="#f1e5cc" stroke="#b5a583" stroke-width="1.0"/>
+<text x="1170.0" y="344" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#24394a">预约</text>
+<text x="1050" y="375" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">预约状态、申请时间</text>
+<text x="1050" y="396" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">确认时间（可空）</text>
+<text x="1050" y="417" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">取消原因</text>
+<line x1="1040" x2="1300" y1="426" y2="426" stroke="#b5a583"/>
+<text x="1050" y="443" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">确认()、拒绝()</text>
+<text x="1050" y="464" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">取消()、完成()</text>
+<text x="1050" y="485" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">曾确认()</text>
+<rect x="1040" y="675" width="260" height="125" fill="#faf4e8" stroke="#b5a583" stroke-width="1.25"/>
+<rect x="1040" y="675" width="260" height="32" fill="#f1e5cc" stroke="#b5a583" stroke-width="1.0"/>
+<text x="1170.0" y="697" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#24394a">聊天消息</text>
+<text x="1050" y="728" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">内容、发送时间</text>
+<text x="1050" y="749" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">未读状态</text>
+<line x1="1040" x2="1300" y1="758" y2="758" stroke="#b5a583"/>
+<text x="1050" y="775" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">标记已读()</text>
+<rect x="1040" y="852" width="305" height="112" fill="#faf4e8" stroke="#b5a583" stroke-width="1.25"/>
+<rect x="1040" y="852" width="305" height="42" fill="#f1e5cc" stroke="#b5a583" stroke-width="1.0"/>
+<text x="1192.5" y="867" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#526a7d">«control»</text>
+<text x="1192.5" y="886" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#24394a">私聊控制</text>
+<text x="1050" y="915" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">发送消息、查询历史()</text>
+<text x="1050" y="936" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">检查私聊权限()</text>
+<rect x="1580" y="104" width="270" height="160" fill="#f7edf4" stroke="#b39aaf" stroke-width="1.25"/>
+<rect x="1580" y="104" width="270" height="42" fill="#e9d5e4" stroke="#b39aaf" stroke-width="1.0"/>
+<text x="1715.0" y="119" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#526a7d">«control»</text>
+<text x="1715.0" y="138" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#24394a">平台治理控制</text>
+<text x="1590" y="167" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">提交及核实举报()</text>
+<text x="1590" y="188" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">违规下架、取消违规预约()</text>
+<text x="1590" y="209" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">封禁及解封()</text>
+<text x="1590" y="230" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">查询管理记录()</text>
+<rect x="1580" y="322" width="270" height="150" fill="#f7edf4" stroke="#b39aaf" stroke-width="1.25"/>
+<rect x="1580" y="322" width="270" height="32" fill="#e9d5e4" stroke="#b39aaf" stroke-width="1.0"/>
+<text x="1715.0" y="344" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#24394a">举报</text>
+<text x="1590" y="375" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">违规类型、举报原因</text>
+<text x="1590" y="396" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">举报状态、处理结果</text>
+<line x1="1580" x2="1850" y1="405" y2="405" stroke="#b39aaf"/>
+<text x="1590" y="422" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">记录处理结果()</text>
+<rect x="1605" y="565" width="245" height="60" fill="#f5f7f8" stroke="#98a9b4" stroke-width="1.2"/>
+<text x="1727.5" y="586" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#617584">«同一类引用»</text>
+<text x="1727.5" y="611" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#24394a">用户账号（同一类）</text>
+<rect x="1445" y="745" width="220" height="143" fill="#f7edf4" stroke="#b39aaf" stroke-width="1.25"/>
+<rect x="1445" y="745" width="220" height="32" fill="#e9d5e4" stroke="#b39aaf" stroke-width="1.0"/>
+<text x="1555.0" y="767" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#24394a">封禁记录</text>
+<text x="1455" y="798" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">原因、开始时间</text>
+<text x="1455" y="819" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">结束时间、解除记录</text>
+<line x1="1445" x2="1665" y1="828" y2="828" stroke="#b39aaf"/>
+<text x="1455" y="845" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">记录解除()</text>
+<rect x="1700" y="745" width="180" height="143" fill="#f7edf4" stroke="#b39aaf" stroke-width="1.25"/>
+<rect x="1700" y="745" width="180" height="32" fill="#e9d5e4" stroke="#b39aaf" stroke-width="1.0"/>
+<text x="1790.0" y="767" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#24394a">管理操作记录</text>
+<text x="1710" y="798" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">操作类型、对象</text>
+<text x="1710" y="819" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#24394a">操作时间、原因</text>
+<text x="48" y="1006" font-family="Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#24394a">核心约束</text>
+<rect x="48" y="1020" width="205" height="25" fill="#d9e6f0" stroke="#c1cbd1" stroke-width="0.8"/>
+<rect x="253" y="1020" width="1627" height="25" fill="#f8fafb" stroke="#c1cbd1" stroke-width="0.8"/>
+<text x="59" y="1038" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#24394a">身份认证与通知</text>
+<text x="266" y="1038" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#24394a">学校邮箱验证；按角色与账号状态校验权限；密码带盐安全哈希；业务邮件失败不撤销成功操作。</text>
+<rect x="48" y="1045" width="205" height="25" fill="#d9e9e2" stroke="#c1cbd1" stroke-width="0.8"/>
+<rect x="253" y="1045" width="1627" height="25" fill="#f8fafb" stroke="#c1cbd1" stroke-width="0.8"/>
+<text x="59" y="1063" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#24394a">教材管理</text>
+<text x="266" y="1063" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#24394a">一条发布记录对应一本实物；1～6 张图片且含封面；已售出或下架不可重新上架；非公开详情按身份及预约关系授权。</text>
+<rect x="48" y="1070" width="205" height="25" fill="#f1e5cc" stroke="#c1cbd1" stroke-width="0.8"/>
+<rect x="253" y="1070" width="1627" height="25" fill="#f8fafb" stroke="#c1cbd1" stroke-width="0.8"/>
+<text x="59" y="1088" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#24394a">预约交易</text>
+<text x="266" y="1088" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#24394a">卖家由发布者确定；每教材最多一条已确认预约；买家不得重复有效预约；联动更新一致；预约不自动超时；确认时间保留；已确认且双方正常才可发送私聊。 历史访问须曾确认且有权限。</text>
+<rect x="48" y="1095" width="205" height="25" fill="#e9d5e4" stroke="#c1cbd1" stroke-width="0.8"/>
+<rect x="253" y="1095" width="1627" height="25" fill="#f8fafb" stroke="#c1cbd1" stroke-width="0.8"/>
+<text x="59" y="1113" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#24394a">平台治理</text>
+<text x="266" y="1113" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#24394a">举报对象为教材或交易用户（二选一），后者关联预约；封禁联动下架与取消；解封不恢复原状态；治理控制维护封禁及管理记录。</text>
+<rect x="48" y="76" width="13" height="13" fill="#d9e6f0" stroke="#8fa6b7" stroke-width="1"/>
+<text x="68" y="87" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#24394a">身份认证与通知</text>
+<rect x="231" y="76" width="13" height="13" fill="#d9e9e2" stroke="#91aba0" stroke-width="1"/>
+<text x="251" y="87" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#24394a">教材管理</text>
+<rect x="414" y="76" width="13" height="13" fill="#f1e5cc" stroke="#b5a583" stroke-width="1"/>
+<text x="434" y="87" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#24394a">预约交易</text>
+<rect x="597" y="76" width="13" height="13" fill="#e9d5e4" stroke="#b39aaf" stroke-width="1"/>
+<text x="617" y="87" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#24394a">平台治理</text>
+<text x="1880" y="87" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" text-anchor="end" fill="#607485">实线：关联　 虚线：依赖　 ◆：组合</text>
+</svg>
