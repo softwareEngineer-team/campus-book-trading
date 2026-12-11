@@ -1,54 +1,85 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { ref, watch, computed, onUnmounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import AppIcon from '../components/AppIcon.vue'
 import BookCard from '../components/BookCard.vue'
-import { conditionLabels, demoBooks } from '../data/demo'
-
-const searchText = ref('')
-const keyword = ref('')
-const status = ref('')
-const condition = ref('')
-const sort = ref('recent')
-const edition = ref('')
-const course = ref('')
-const advanced = ref(false)
-const includeSupplement = ref(true)
-
-const results = computed(() => {
-  const candidates = demoBooks
-    .filter(
-      (book) =>
-        book.title.toLowerCase().includes(keyword.value.trim().toLowerCase()) &&
-        (!status.value || book.status === status.value) &&
-        (!condition.value || book.condition === condition.value) &&
-        (!edition.value.trim() ||
-          book.edition === null ||
-          book.edition.includes(edition.value.trim())) &&
-        (!course.value.trim() || book.course === null || book.course.includes(course.value.trim())),
-    )
-    .map((book) => ({
-      book,
-      missing: [
-        ...(edition.value.trim() && book.edition === null ? ['版本'] : []),
-        ...(course.value.trim() && book.course === null ? ['课程'] : []),
-      ],
-    }))
-  const strict = candidates.filter((item) => !item.missing.length)
-  if (sort.value !== 'recent')
-    strict.sort(
-      (a, b) =>
-        (Number(a.book.price) - Number(b.book.price)) * (sort.value === 'priceAsc' ? 1 : -1) ||
-        a.book.id - b.book.id,
-    )
-  const supplemental = candidates
-    .filter((item) => item.missing.length)
-    .sort((a, b) => a.missing.length - b.missing.length || a.book.id - b.book.id)
-  return { strict, supplemental: includeSupplement.value ? supplemental : [] }
+import { conditionLabels } from '../data/demo'
+import { searchListings, type SearchResult } from '../api/listings'
+const searchText = ref(''),
+  keyword = ref(''),
+  status = ref(''),
+  condition = ref(''),
+  sort = ref('recent'),
+  edition = ref(''),
+  course = ref(''),
+  major = ref(''),
+  minPrice = ref(''),
+  maxPrice = ref('')
+const advanced = ref(false),
+  includeSupplement = ref(true),
+  page = ref(1),
+  supplementPage = ref(1),
+  loading = ref(false),
+  error = ref('')
+const data = ref<SearchResult | null>(null)
+const results = computed(() => ({
+  strict: (data.value?.strict.items ?? []).map((book) => ({ book })),
+  supplemental: (data.value?.supplemental.items ?? []).map((book) => ({
+    book,
+    missing: book.missingFields ?? [],
+  })),
+}))
+const total = computed(
+  () => (data.value?.strict.total ?? 0) + (data.value?.supplemental.total ?? 0),
+)
+let request = 0,
+  timer: ReturnType<typeof setTimeout> | undefined
+async function load() {
+  const current = ++request
+  loading.value = true
+  error.value = ''
+  const params = new URLSearchParams({
+    q: keyword.value,
+    status: status.value,
+    condition: condition.value,
+    sort: sort.value,
+    edition: edition.value,
+    course: course.value,
+    major: major.value,
+    minPrice: minPrice.value,
+    maxPrice: maxPrice.value,
+    includeSupplement: String(includeSupplement.value),
+    page: String(page.value),
+    supplementPage: String(supplementPage.value),
+    size: '12',
+  })
+  try {
+    const result = await searchListings(params)
+    if (current === request) data.value = result
+  } catch (e) {
+    if (current === request) {
+      data.value = null
+      error.value = e instanceof Error ? e.message : '查询失败'
+    }
+  } finally {
+    if (current === request) loading.value = false
+  }
+}
+watch(
+  [keyword, status, condition, sort, edition, course, major, minPrice, maxPrice, includeSupplement],
+  () => {
+    page.value = 1
+    supplementPage.value = 1
+    ++request
+    loading.value = true
+    clearTimeout(timer)
+    timer = setTimeout(load, 250)
+  },
+)
+watch([page, supplementPage], () => {
+  clearTimeout(timer)
+  void load()
 })
-
-const total = computed(() => results.value.strict.length + results.value.supplemental.length)
-
 function resetFilters() {
   searchText.value =
     keyword.value =
@@ -56,10 +87,20 @@ function resetFilters() {
     condition.value =
     edition.value =
     course.value =
+    major.value =
+    minPrice.value =
+    maxPrice.value =
       ''
   sort.value = 'recent'
   includeSupplement.value = true
+  page.value = supplementPage.value = 1
+  void load()
 }
+onUnmounted(() => {
+  ++request
+  clearTimeout(timer)
+})
+void load()
 </script>
 
 <template>
@@ -108,7 +149,7 @@ function resetFilters() {
       <span><AppIcon name="shield" :size="18" />学校邮箱验证</span
       ><span><AppIcon name="book" :size="18" />一本实物，一条发布</span
       ><span><AppIcon name="chat" :size="18" />预约后沟通，线下交接</span
-      ><span class="preview-caption">页面预览 · 以下教材为示例数据</span>
+      ><RouterLink to="/pricing-reference">查看定价参考</RouterLink>
     </div>
 
     <section id="book-market" class="market-section">
@@ -166,15 +207,27 @@ function resetFilters() {
           <label class="field">教材版本<input v-model="edition" placeholder="例如：第七版" /></label
           ><label class="field"
             >适用课程<input v-model="course" placeholder="例如：高等数学" /></label
+          ><label class="field">适用专业<input v-model="major" /></label
+          ><label class="field"
+            >最低价格<input v-model="minPrice" type="number" min="0" step="0.01" /></label
+          ><label class="field"
+            >最高价格<input v-model="maxPrice" type="number" min="0" step="0.01" /></label
           ><label class="checkbox-label"
             ><input v-model="includeSupplement" type="checkbox" />包含未填写相关信息的教材</label
           >
         </div>
       </div>
-      <div v-if="results.strict.length" class="book-grid">
+      <p v-if="loading" role="status">正在加载教材…</p>
+      <div v-if="error" class="notice notice-error" role="alert">
+        {{ error }} <button @click="load">重试</button>
+      </div>
+      <button class="button button-secondary" @click="resetFilters">清除筛选</button>
+      <h3 v-if="!loading && !error && results.strict.length">符合筛选条件</h3>
+      <p v-if="!loading && !error && !results.strict.length && results.supplemental.length">没有完全符合筛选条件的教材，以下教材需进一步确认缺失信息。</p>
+      <div v-if="!loading && !error && results.strict.length" class="book-grid">
         <BookCard v-for="item in results.strict" :key="item.book.id" :book="item.book" />
       </div>
-      <div v-if="results.supplemental.length" class="supplement-section">
+      <div v-if="!loading && !error && results.supplemental.length" class="supplement-section">
         <div class="supplement-heading">
           <h3>也可以看看</h3>
           <p>这些教材缺少部分筛选信息，请在预约前确认。</p>
@@ -188,7 +241,7 @@ function resetFilters() {
           />
         </div>
       </div>
-      <div v-if="!total" class="empty-state">
+      <div v-if="!loading && !error && !total" class="empty-state">
         <span class="empty-icon"><AppIcon name="search" :size="30" /></span>
         <h3>暂时没有找到这本教材</h3>
         <p>试试更简短的书名，或者放宽筛选条件。</p>
@@ -196,7 +249,24 @@ function resetFilters() {
           清除筛选
         </button>
       </div>
-      <p v-else class="end-note"><span></span>好书不止一程，知识从这里接力<span></span></p>
+      <nav v-if="data && !loading && !error" aria-label="教材分页" class="component-row">
+        <button :disabled="page <= 1" @click="page--">严格匹配上一页</button
+        ><span>第 {{ page }} 页 / {{ data.strict.total }} 本</span
+        ><button :disabled="page * 12 >= data.strict.total" @click="page++">下一页</button>
+        <template v-if="includeSupplement && data.supplemental.total"
+          ><button :disabled="supplementPage <= 1" @click="supplementPage--">补充结果上一页</button
+          ><span>第 {{ supplementPage }} 页 / {{ data.supplemental.total }} 本</span
+          ><button
+            :disabled="supplementPage * 12 >= data.supplemental.total"
+            @click="supplementPage++"
+          >
+            下一页
+          </button></template
+        >
+      </nav>
+      <p v-if="!loading && !error && total" class="end-note">
+        <span></span>好书不止一程，知识从这里接力<span></span>
+      </p>
     </section>
   </div>
 </template>

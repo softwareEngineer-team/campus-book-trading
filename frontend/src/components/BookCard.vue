@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import BookCover from './BookCover.vue'
-import { conditionLabels, statusLabels, type DemoBook } from '../data/demo'
-withDefaults(defineProps<{ book: DemoBook; missingFields?: string[] }>(), {
+import { conditionLabels, statusLabels } from '../data/demo'
+import type { Listing } from '../types/listing'
+withDefaults(defineProps<{ book: Listing; missingFields?: string[] }>(), {
   missingFields: () => [],
 })
 </script>
