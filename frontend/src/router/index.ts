@@ -4,6 +4,11 @@ import ExploreView from '../views/ExploreView.vue'
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
+    {
+      path: '/pricing-reference',
+      meta: { title: '教材定价参考' },
+      component: () => import('../views/PricingView.vue'),
+    },
     { path: '/', name: 'explore', component: ExploreView, meta: { title: '教材广场' } },
     {
       path: '/listings/:id',
