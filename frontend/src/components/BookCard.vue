@@ -10,7 +10,7 @@ withDefaults(defineProps<{ book: DemoBook; missingFields?: string[] }>(), {
 <template>
   <article class="book-card">
     <RouterLink
-      :to="`/listings/${book.id}`"
+      :to="`/listings/${book.id}?demo=1`"
       class="book-card-link"
       :aria-label="`查看${book.title}详情`"
     >

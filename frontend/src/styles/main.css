@@ -351,6 +351,10 @@ p {
   background: #f7ecd6;
   color: #896522;
 }
+.badge-blue {
+  background: #e6eef6;
+  color: #395a77;
+}
 .badge-neutral {
   background: #eef0ec;
   color: #6a746b;
@@ -1139,7 +1143,6 @@ input[type='radio'] {
   font-size: 16px;
 }
 .form-section-title small {
-  margin-left: auto;
   font-size: 10px;
   color: var(--color-muted);
 }

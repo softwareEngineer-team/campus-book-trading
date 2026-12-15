@@ -1,14 +1,47 @@
 <script setup lang="ts">
 import { reactive, ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import AppIcon from '../components/AppIcon.vue'
 
+const localTesting =
+  import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)
 const mode = ref<'login' | 'register'>('login')
 const form = reactive({ email: '', password: '', username: '', code: '' })
 const message = ref('')
+const busy = ref(false)
+const router = useRouter()
 watch(mode, () => {
   message.value = ''
 })
-function previewForm() {
+async function submitForm() {
+  if (busy.value) return
+  if (
+    localTesting &&
+    mode.value === 'login' &&
+    form.email.trim() === 'listing-browser-test@local.invalid'
+  ) {
+    busy.value = true
+    message.value = '正在登录测试账号…'
+    try {
+      const response = await fetch('/__local/listing-login', {
+        method: 'POST',
+        headers: { Authorization: 'Basic ' + btoa(form.email.trim() + ':' + form.password) },
+      })
+      if (response.status === 204) {
+        await router.replace('/publish')
+        return
+      }
+      message.value =
+        response.status === 401
+          ? '测试账号或密码错误。'
+          : '本地测试登录失败，请确认后端和 PostgreSQL 已启动。'
+    } catch {
+      message.value = '本地测试登录失败，请检查输入和服务状态。'
+    } finally {
+      busy.value = false
+    }
+    return
+  }
   message.value = '表单格式校验通过。当前为页面参考，尚未接入账号接口，未创建账号或登录会话。'
 }
 </script>
@@ -50,7 +83,7 @@ function previewForm() {
           注册
         </button>
       </div>
-      <form class="auth-form" @submit.prevent="previewForm">
+      <form class="auth-form" @submit.prevent="submitForm">
         <label class="field"
           >学校邮箱<input
             v-model="form.email"
@@ -88,11 +121,18 @@ function previewForm() {
             maxlength="64"
             :autocomplete="mode === 'login' ? 'current-password' : 'new-password'"
             placeholder="6～64个字符" /></label
-        ><button type="submit" class="button button-primary button-block">
-          预览{{ mode === 'login' ? '登录' : '注册' }}表单<AppIcon name="arrow" :size="17" />
+        ><button type="submit" class="button button-primary button-block" :disabled="busy">
+          {{
+            localTesting && mode === 'login'
+              ? '登录'
+              : mode === 'login'
+                ? '预览登录表单'
+                : '预览注册表单'
+          }}<AppIcon name="arrow" :size="17" />
         </button>
         <p v-if="message" class="notice" role="status">{{ message }}</p>
       </form>
+      <p v-if="localTesting" class="form-preview-note">本地开发可使用教材测试账号登录。</p>
       <p class="form-preview-note">
         <AppIcon name="info" :size="15" />表单样式参考，暂不提交账号信息。
       </p>

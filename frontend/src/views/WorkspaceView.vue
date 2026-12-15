@@ -2,12 +2,10 @@
 import { computed, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import AppIcon from '../components/AppIcon.vue'
-import BookCard from '../components/BookCard.vue'
 import EmptyState from '../components/EmptyState.vue'
 import StatusBadge from '../components/StatusBadge.vue'
-import { demoBooks } from '../data/demo'
 
-const props = defineProps<{ section: 'listings' | 'reservations' | 'reports' }>()
+const props = defineProps<{ section: 'reservations' | 'reports' }>()
 const filter = ref('全部')
 watch(
   () => props.section,
@@ -18,12 +16,6 @@ watch(
 const config = computed(
   () =>
     ({
-      listings: {
-        eyebrow: 'MY BOOKSHELF',
-        title: '我的教材',
-        description: '每一本分享出去的书，都是知识的又一次出发。',
-        tabs: ['全部', '在售', '已预约', '已售出', '已下架'],
-      },
       reservations: {
         eyebrow: 'MY RESERVATIONS',
         title: '我的预约',
@@ -37,13 +29,6 @@ const config = computed(
         tabs: ['全部', '待处理', '已处理'],
       },
     })[props.section],
-)
-const myBooks = computed(() =>
-  demoBooks.filter(
-    (book) =>
-      book.seller === '林同学' &&
-      (filter.value === '全部' || (filter.value === '在售' && book.status === 'ON_SALE')),
-  ),
 )
 const reservations = [
   {
@@ -76,9 +61,6 @@ const filteredReservations = computed(() =>
         <h1>{{ config.title }}</h1>
         <p>{{ config.description }}</p>
       </div>
-      <RouterLink v-if="section === 'listings'" to="/publish" class="button button-primary"
-        ><AppIcon name="plus" :size="17" />发布教材</RouterLink
-      >
     </div>
     <div class="notice preview-notice">
       <AppIcon name="info" :size="18" /><span
@@ -97,17 +79,7 @@ const filteredReservations = computed(() =>
         {{ tab }}
       </button>
     </div>
-    <template v-if="section === 'listings'"
-      ><div v-if="myBooks.length" class="book-grid">
-        <BookCard v-for="book in myBooks" :key="book.id" :book="book" />
-      </div>
-      <EmptyState v-else title="这里还没有教材" description="发布一本闲置教材，让它遇见下一位读者。"
-        ><RouterLink to="/publish" class="button button-secondary"
-          >去发布教材</RouterLink
-        ></EmptyState
-      ></template
-    >
-    <template v-else-if="section === 'reservations'"
+    <template v-if="section === 'reservations'"
       ><div v-if="filteredReservations.length" class="record-list">
         <article v-for="item in filteredReservations" :key="item.id" class="surface record-card">
           <span class="record-icon"><AppIcon name="book" :size="25" /></span>

@@ -72,7 +72,9 @@ public class SecurityConfig {
                                 "/actuator/health",
                                 "/actuator/health/**",
                                 "/api/v1/system/status",
-                                "/api/v1/auth/csrf"
+                                "/api/v1/auth/csrf",
+                                "/api/v1/listings/{id:[0-9]+}",
+                                "/api/v1/images/*"
                         ).permitAll()
                         .requestMatchers(
                                 "/api/v1/admin/**"
@@ -93,7 +95,9 @@ public class SecurityConfig {
                                         writeError(
                                                 response,
                                                 jsonMapper,
-                                                ErrorCode.ACCESS_DENIED
+                                                SecurityContextHolder.getContext().getAuthentication() == null
+                                                        ? ErrorCode.UNAUTHENTICATED
+                                                        : ErrorCode.ACCESS_DENIED
                                         )
                         )
                 )

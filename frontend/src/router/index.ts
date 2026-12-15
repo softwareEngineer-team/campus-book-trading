@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { ApiError, get } from '../api/http'
 import ExploreView from '../views/ExploreView.vue'
 
 const router = createRouter({
@@ -15,7 +16,14 @@ const router = createRouter({
       path: '/publish',
       name: 'publish',
       component: () => import('../views/PublishView.vue'),
-      meta: { title: '发布教材' },
+      meta: { title: '发布教材', listingAuth: true },
+    },
+    {
+      path: '/me/listings/:id/edit',
+      name: 'edit-listing',
+      component: () => import('../views/PublishView.vue'),
+      props: true,
+      meta: { title: '编辑教材', listingAuth: true },
     },
     {
       path: '/login',
@@ -26,9 +34,8 @@ const router = createRouter({
     {
       path: '/me/listings',
       name: 'my-listings',
-      component: () => import('../views/WorkspaceView.vue'),
-      props: { section: 'listings' },
-      meta: { title: '我的教材' },
+      component: () => import('../views/MyListingsView.vue'),
+      meta: { title: '我的教材', listingAuth: true },
     },
     {
       path: '/me/reservations',
@@ -68,6 +75,17 @@ const router = createRouter({
     if (to.hash) return { el: to.hash }
     if (to.path !== from.path) return { top: 0 }
   },
+})
+
+router.beforeEach(async (to) => {
+  if (!to.meta.listingAuth) return
+  try {
+    await get('/auth/me')
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) {
+      return { name: 'login', query: { redirect: to.fullPath } }
+    }
+  }
 })
 
 router.afterEach((to) => {
