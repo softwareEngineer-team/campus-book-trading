@@ -53,14 +53,15 @@ public class SessionService {
      * 不能把它直接暴露为“传用户编号即可登录”的接口。
      */
     @Transactional
-    public IssuedSession issue(long userId) {
+    public IssuedSession issue(String email, String verifiedHash, String previousToken) {
         lockBusinessWrites();
 
-        CurrentUser user = sessionMapper.findUserById(userId);
+        // 密码校验期间可能发生密码重置或封禁，在锁内重新核对。
+        CurrentUser user = sessionMapper.findVerifiedUser(email, verifiedHash);
 
         if (user == null) {
             throw new BusinessException(
-                    ErrorCode.UNAUTHENTICATED
+                    ErrorCode.INVALID_CREDENTIALS
             );
         }
 
@@ -68,6 +69,10 @@ public class SessionService {
             throw new BusinessException(
                     ErrorCode.ACCOUNT_BANNED
             );
+        }
+
+        if (validTokenFormat(previousToken)) {
+            sessionMapper.deleteByTokenDigest(digest(previousToken));
         }
 
         byte[] randomBytes = new byte[32];
@@ -80,12 +85,12 @@ public class SessionService {
         Instant expiresAt = Instant.now().plus(SESSION_DURATION);
 
         sessionMapper.insert(
-                userId,
+                user.id(),
                 digest(token),
                 expiresAt
         );
 
-        return new IssuedSession(token, expiresAt);
+        return new IssuedSession(user, token, expiresAt);
     }
 
     @Transactional
@@ -158,6 +163,7 @@ public class SessionService {
     }
 
     public record IssuedSession(
+            CurrentUser user,
             String token,
             Instant expiresAt
     ) {
