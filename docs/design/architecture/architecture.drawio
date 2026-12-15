@@ -1,0 +1,290 @@
+<mxfile host="app.diagrams.net" pages="2">
+  <diagram id="system-architecture" name="系统总体架构">
+    <mxGraphModel dx="2474" dy="1300" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1580" pageHeight="1280" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontSize=32;fontColor=#172c36;fontStyle=1;" value="拾页 · 系统架构图" vertex="1">
+          <mxGeometry height="44" width="1490" x="60" y="59" as="geometry" />
+        </mxCell>
+        <mxCell id="backend" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#ffffff;strokeColor=#b9c9cf;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=22;spacingTop=16;fontSize=20;" value="&lt;b&gt;后端应用 · 一个 Spring Boot 进程&lt;/b&gt;" vertex="1">
+          <mxGeometry height="710" width="1080" x="60" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="modules" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#f6f8f9;strokeColor=#b9c9cf;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=22;spacingTop=16;fontSize=20;" value="&lt;b&gt;业务模块 · 应用服务&lt;/b&gt;" vertex="1">
+          <mxGeometry height="235" width="690" x="90" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="browser" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#ffffff;strokeColor=#b9c9cf;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=19;spacing=8;" value="&lt;div style=&quot;line-height:1.6&quot;&gt;&lt;b style=&quot;font-size:19px&quot;&gt;浏览器 · Vue 3 + TypeScript&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;访客 / 学生 / 管理员&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;教材广场 / 发布管理 / 预约私聊 / 治理后台&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="440" x="60" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="nginx" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#ffffff;strokeColor=#b9c9cf;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=19;spacing=8;" value="&lt;div style=&quot;line-height:1.6&quot;&gt;&lt;b style=&quot;font-size:19px&quot;&gt;统一入口 · Nginx&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;HTTPS / 前端静态资源 / 同源反向代理&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="490" x="650" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="api" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#edf7f5;strokeColor=#126e68;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=19;spacing=8;" value="&lt;div style=&quot;line-height:1.6&quot;&gt;&lt;b style=&quot;font-size:19px&quot;&gt;接口与安全边界&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;请求编号 / 会话认证 / 角色校验 / CSRF / 参数校验 / 统一响应&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="1020" x="90" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#ffffff;strokeColor=#b9c9cf;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=19;spacing=8;" value="&lt;div style=&quot;line-height:1.6&quot;&gt;&lt;b style=&quot;font-size:19px&quot;&gt;账号认证&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px;color:#536873&quot;&gt;验证码 / 注册登录 / 会话&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="75" width="210" x="110" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="query" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#ffffff;strokeColor=#b9c9cf;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=19;spacing=8;" value="&lt;div style=&quot;line-height:1.6&quot;&gt;&lt;b style=&quot;font-size:19px&quot;&gt;教材查询&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px;color:#536873&quot;&gt;检索 / 详情 / 定价参考&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="75" width="210" x="330" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="listing" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#ffffff;strokeColor=#b9c9cf;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=19;spacing=8;" value="&lt;div style=&quot;line-height:1.6&quot;&gt;&lt;b style=&quot;font-size:19px&quot;&gt;教材管理&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px;color:#536873&quot;&gt;发布 / 编辑 / 下架售出&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="75" width="210" x="550" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="reservation" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#ffffff;strokeColor=#b9c9cf;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=19;spacing=8;" value="&lt;div style=&quot;line-height:1.6&quot;&gt;&lt;b style=&quot;font-size:19px&quot;&gt;预约交易&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px;color:#536873&quot;&gt;发起 / 接受 / 取消完成&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="75" width="210" x="110" y="615" as="geometry" />
+        </mxCell>
+        <mxCell id="chat" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#ffffff;strokeColor=#b9c9cf;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=19;spacing=8;" value="&lt;div style=&quot;line-height:1.6&quot;&gt;&lt;b style=&quot;font-size:19px&quot;&gt;预约私聊&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px;color:#536873&quot;&gt;消息 / 历史 / 已读进度&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="75" width="210" x="330" y="615" as="geometry" />
+        </mxCell>
+        <mxCell id="moderation" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#ffffff;strokeColor=#b9c9cf;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=19;spacing=8;" value="&lt;div style=&quot;line-height:1.6&quot;&gt;&lt;b style=&quot;font-size:19px&quot;&gt;平台治理&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px;color:#536873&quot;&gt;举报 / 封禁解封 / 处置记录&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="75" width="210" x="550" y="615" as="geometry" />
+        </mxCell>
+        <mxCell id="support" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#ffffff;strokeColor=#b9c9cf;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=19;spacing=8;" value="&lt;div style=&quot;line-height:1.6&quot;&gt;&lt;b style=&quot;font-size:19px&quot;&gt;公共能力 · 通知模块&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;图片管理 / 受控访问&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;邮件适配器 / 业务通知任务&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;日志 / 到期解封 / 资源清理&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;到期解封调用治理用例&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="235" width="290" x="820" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="rules" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#edf7f5;strokeColor=#126e68;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=19;spacing=8;" value="&lt;div style=&quot;line-height:1.6&quot;&gt;&lt;b style=&quot;font-size:19px&quot;&gt;业务规则与事务边界&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;对象权限 / 状态转换 / 跨模块联动 / 事务控制&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="72" width="690" x="90" y="765" as="geometry" />
+        </mxCell>
+        <mxCell id="data" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#ffffff;strokeColor=#b9c9cf;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=19;spacing=8;" value="&lt;div style=&quot;line-height:1.6&quot;&gt;&lt;b style=&quot;font-size:19px&quot;&gt;数据访问 · MyBatis&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;业务查询 / 行锁 / 持久化&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="66" width="1020" x="90" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#ffffff;strokeColor=#b9c9cf;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=19;spacing=8;" value="&lt;div style=&quot;line-height:1.6&quot;&gt;&lt;b style=&quot;font-size:19px&quot;&gt;PostgreSQL&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 16px; color: rgb(83, 104, 115);&quot;&gt;账号 / 教材 / 预约 / 私聊 / 治理 / 会话 / 通知任务&lt;/font&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="1020" x="90" y="1085" as="geometry" />
+        </mxCell>
+        <mxCell id="external-title" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#172c36;fontStyle=1;" value="外部依赖与图片存储" vertex="1">
+          <mxGeometry height="31" width="330" x="1280" y="313" as="geometry" />
+        </mxCell>
+        <mxCell id="smtp" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#ffffff;strokeColor=#b9c9cf;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=19;spacing=8;" value="&lt;div style=&quot;line-height:1.6&quot;&gt;&lt;b style=&quot;font-size:19px&quot;&gt;外部邮件服务&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;SMTP · 验证码与业务通知&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="300" x="1220" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="images" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#ffffff;strokeColor=#b9c9cf;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=19;spacing=8;" value="&lt;div style=&quot;line-height:1.6&quot;&gt;&lt;b style=&quot;font-size:19px&quot;&gt;图片持久化目录&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;经后端校验与授权后访问&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="300" x="1220" y="612" as="geometry" />
+        </mxCell>
+        <mxCell id="browser-entry" edge="1" parent="1" source="browser" style="edgeStyle=none;rounded=0;html=1;strokeColor=#6c858f;strokeWidth=1.8;endArrow=block;endFill=1;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" target="nginx">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="500" y="190" as="sourcePoint" />
+            <mxPoint x="650" y="190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="browser-entry-label" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#536873;fillColor=#ffffff;strokeColor=none;" value="HTTPS" vertex="1">
+          <mxGeometry height="28" width="56" x="547" y="151" as="geometry" />
+        </mxCell>
+        <mxCell id="entry-api" edge="1" parent="1" source="nginx" style="edgeStyle=none;rounded=0;html=1;strokeColor=#6c858f;strokeWidth=1.8;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.7892156862745098;entryY=0.0;entryPerimeter=0;" target="api">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="895" y="240" as="sourcePoint" />
+            <mxPoint x="895" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="entry-api-label" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#536873;fillColor=#ffffff;strokeColor=none;" value="/api/v1 · API / 轮询 / 图片" vertex="1">
+          <mxGeometry height="28" width="232" x="779" y="257" as="geometry" />
+        </mxCell>
+        <mxCell id="api-modules" edge="1" parent="1" source="api" style="edgeStyle=none;rounded=0;html=1;strokeColor=#6c858f;strokeWidth=1.8;endArrow=block;endFill=1;exitX=0.3382352941176471;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" target="modules">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="435" y="430" as="sourcePoint" />
+            <mxPoint x="435" y="475" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="api-modules-label" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#536873;fillColor=#ffffff;strokeColor=none;" value="调用用例" vertex="1">
+          <mxGeometry height="28" width="80" x="450" y="437" as="geometry" />
+        </mxCell>
+        <mxCell id="modules-support" edge="1" parent="1" source="modules" style="edgeStyle=none;rounded=0;html=1;strokeColor=#6c858f;strokeWidth=1.8;endArrow=block;endFill=1;dashed=1;dashPattern=7 5;exitX=1.0;exitY=0.40425531914893614;exitPerimeter=0;entryX=0.0;entryY=0.40425531914893614;entryPerimeter=0;" target="support">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="780" y="570" as="sourcePoint" />
+            <mxPoint x="820" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="modules-rules" edge="1" parent="1" source="modules" style="edgeStyle=none;rounded=0;html=1;strokeColor=#6c858f;strokeWidth=1.8;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" target="rules">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="435" y="710" as="sourcePoint" />
+            <mxPoint x="435" y="765" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rules-data" edge="1" parent="1" source="rules" style="edgeStyle=none;rounded=0;html=1;strokeColor=#6c858f;strokeWidth=1.8;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.3382352941176471;entryY=0.0;entryPerimeter=0;" target="data">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="435" y="837" as="sourcePoint" />
+            <mxPoint x="435" y="890" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="support-data" edge="1" parent="1" source="support" style="edgeStyle=none;rounded=0;html=1;strokeColor=#6c858f;strokeWidth=1.8;endArrow=block;endFill=1;dashed=1;dashPattern=7 5;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.8578431372549019;entryY=0.0;entryPerimeter=0;" target="data">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="965" y="710" as="sourcePoint" />
+            <mxPoint x="965" y="890" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="support-data-label" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#536873;fillColor=#ffffff;strokeColor=none;" value="任务与结果持久化" vertex="1">
+          <mxGeometry height="28" width="144" x="893" y="788" as="geometry" />
+        </mxCell>
+        <mxCell id="data-db" edge="1" parent="1" source="data" style="edgeStyle=none;rounded=0;html=1;strokeColor=#6c858f;strokeWidth=1.8;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" target="db">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="600" y="956" as="sourcePoint" />
+            <mxPoint x="600" y="1085" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="data-db-label" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#536873;fillColor=#ffffff;strokeColor=none;" value="SQL / 数据库事务" vertex="1">
+          <mxGeometry height="28" width="144" x="528" y="1032" as="geometry" />
+        </mxCell>
+        <mxCell id="support-smtp" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#6c858f;strokeWidth=1.8;endArrow=block;endFill=1;exitX=1.0;exitY=0.5319148936170213;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" target="smtp">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1170" y="530" />
+            </Array>
+            <mxPoint x="1110" y="530" as="sourcePoint" />
+            <mxPoint x="1220" y="530" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="support-smtp-label" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#536873;fillColor=#ffffff;strokeColor=none;" value="SMTP" vertex="1">
+          <mxGeometry height="28" width="48" x="1141" y="489" as="geometry" />
+        </mxCell>
+        <mxCell id="support-images-label" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#536873;fillColor=#ffffff;strokeColor=none;" value="受控读写" vertex="1">
+          <mxGeometry height="28" width="80" x="1132" y="616" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#536873;fontStyle=0;" value="实线：请求与数据访问    虚线：应用内部协作    分层表示职责，不表示独立部署或固定代码目录。" vertex="1">
+          <mxGeometry height="28" width="1490" x="60" y="1211" as="geometry" />
+        </mxCell>
+        <mxCell id="DzwNV7W18QWzQ18UFVBJ-2" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#6c858f;strokeWidth=1.8;endArrow=block;endFill=1;exitX=1.0;exitY=0.5319148936170213;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1170" y="656" />
+            </Array>
+            <mxPoint x="1110" y="656" as="sourcePoint" />
+            <mxPoint x="1220" y="656" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="deployment" name="目标部署架构">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1580" pageHeight="1120" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="拾页 · 目标部署架构" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontSize=32;fontColor=#172c36;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="23" width="1490" height="44" />
+        </mxCell>
+        <mxCell id="subtitle" value="单台应用服务器 / Docker Compose / 目标设计 · 待评审" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#536873;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="73" width="1490" height="30" />
+        </mxCell>
+        <mxCell id="host" value="&lt;b&gt;单台应用服务器 · Docker Compose&lt;/b&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#ffffff;strokeColor=#b9c9cf;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=22;spacingTop=16;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="460" y="170" width="1080" height="850" />
+        </mxCell>
+        <mxCell id="network" value="&lt;b&gt;容器内部网络&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;应用与数据库端口仅供内部通信&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#f6f8f9;strokeColor=#b9c9cf;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=22;spacingTop=16;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="490" y="260" width="1020" height="390" />
+        </mxCell>
+        <mxCell id="mounts" value="&lt;b&gt;挂载资源&lt;/b&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#f6f8f9;strokeColor=#b9c9cf;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=22;spacingTop=16;fontSize=20;dashed=1;dashPattern=7 5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="490" y="710" width="1020" height="250" />
+        </mxCell>
+        <mxCell id="volume-note" value="数据库与图片卷独立于容器生命周期。" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#536873;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="520" y="916" width="1030" height="28" />
+        </mxCell>
+        <mxCell id="client" value="&lt;div style=&quot;line-height:1.6&quot;&gt;&lt;b style=&quot;font-size:19px&quot;&gt;用户设备 · 浏览器&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;加载 Vue 页面&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;同源调用 API / 图片 / 私聊轮询&lt;/font&gt;&lt;/div&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#ffffff;strokeColor=#b9c9cf;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=19;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="385" width="300" height="145" />
+        </mxCell>
+        <mxCell id="smtp" value="&lt;div style=&quot;line-height:1.6&quot;&gt;&lt;b style=&quot;font-size:19px&quot;&gt;外部 SMTP 服务&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;验证码 / 业务通知&lt;/font&gt;&lt;/div&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#ffffff;strokeColor=#b9c9cf;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=19;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="160" width="300" height="110" />
+        </mxCell>
+        <mxCell id="nginx" value="&lt;div style=&quot;line-height:1.6&quot;&gt;&lt;b style=&quot;font-size:19px&quot;&gt;Nginx 容器&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;HTTPS 入口&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;Vue 构建产物&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;/api/v1 反向代理&lt;/font&gt;&lt;/div&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#ffffff;strokeColor=#b9c9cf;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=19;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="520" y="385" width="240" height="145" />
+        </mxCell>
+        <mxCell id="app" value="&lt;div style=&quot;line-height:1.6&quot;&gt;&lt;b style=&quot;font-size:19px&quot;&gt;Spring Boot 容器&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;业务 API / 私聊轮询&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;图片鉴权 / 内置后台任务&lt;/font&gt;&lt;/div&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#edf7f5;strokeColor=#126e68;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=19;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="855" y="385" width="280" height="145" />
+        </mxCell>
+        <mxCell id="postgres" value="&lt;div style=&quot;line-height:1.6&quot;&gt;&lt;b style=&quot;font-size:19px&quot;&gt;PostgreSQL 容器&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;业务数据 / 会话&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;通知任务 / 迁移历史&lt;/font&gt;&lt;/div&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#ffffff;strokeColor=#b9c9cf;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=19;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1230" y="385" width="240" height="145" />
+        </mxCell>
+        <mxCell id="web-resources" value="&lt;div style=&quot;line-height:1.6&quot;&gt;&lt;b style=&quot;font-size:19px&quot;&gt;HTTPS 证书&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;只读挂载&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;不保存到代码仓库&lt;/font&gt;&lt;/div&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#ffffff;strokeColor=#b9c9cf;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=19;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="520" y="800" width="240" height="100" />
+        </mxCell>
+        <mxCell id="image-volume" value="&lt;div style=&quot;line-height:1.6&quot;&gt;&lt;b style=&quot;font-size:19px&quot;&gt;图片数据卷&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;只挂载给后端&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;不由 Nginx 直接公开&lt;/font&gt;&lt;/div&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#ffffff;strokeColor=#b9c9cf;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=19;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="855" y="800" width="280" height="100" />
+        </mxCell>
+        <mxCell id="db-volume" value="&lt;div style=&quot;line-height:1.6&quot;&gt;&lt;b style=&quot;font-size:19px&quot;&gt;数据库数据卷&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#536873&quot;&gt;容器重建后继续使用&lt;/font&gt;&lt;/div&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontColor=#172c36;fillColor=#ffffff;strokeColor=#b9c9cf;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=19;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1230" y="800" width="240" height="100" />
+        </mxCell>
+        <mxCell id="client-nginx" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#6c858f;strokeWidth=1.8;endArrow=block;endFill=1;exitX=1.0;exitY=0.496551724137931;exitPerimeter=0;entryX=0.0;entryY=0.496551724137931;entryPerimeter=0;" source="client" target="nginx">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="360" y="457" />
+            <mxPoint as="targetPoint" x="520" y="457" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="client-nginx-label" value="HTTPS" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#536873;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="412.0" y="412" width="56" height="28" />
+        </mxCell>
+        <mxCell id="client-nginx-secondary" value="443" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#536873;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="385" y="465" width="110" height="28" />
+        </mxCell>
+        <mxCell id="nginx-app" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#6c858f;strokeWidth=1.8;endArrow=block;endFill=1;exitX=1.0;exitY=0.496551724137931;exitPerimeter=0;entryX=0.0;entryY=0.496551724137931;entryPerimeter=0;" source="nginx" target="app">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="760" y="457" />
+            <mxPoint as="targetPoint" x="855" y="457" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nginx-app-label" value="/api/v1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#536873;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="771.0" y="412" width="72" height="28" />
+        </mxCell>
+        <mxCell id="nginx-app-secondary" value="HTTP · 8080" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#536873;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="752" y="465" width="110" height="28" />
+        </mxCell>
+        <mxCell id="app-db" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#6c858f;strokeWidth=1.8;endArrow=block;endFill=1;exitX=1.0;exitY=0.496551724137931;exitPerimeter=0;entryX=0.0;entryY=0.496551724137931;entryPerimeter=0;" source="app" target="postgres">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1135" y="457" />
+            <mxPoint as="targetPoint" x="1230" y="457" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="app-db-label" value="SQL" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#536873;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1162.0" y="412" width="40" height="28" />
+        </mxCell>
+        <mxCell id="app-db-secondary" value="5432" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#536873;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1127" y="465" width="110" height="28" />
+        </mxCell>
+        <mxCell id="app-smtp" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#6c858f;strokeWidth=1.8;endArrow=block;endFill=1;exitX=0.5;exitY=0.0;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;" source="app" target="smtp">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="995" y="385" />
+            <mxPoint as="targetPoint" x="360" y="215" />
+            <Array as="points">
+              <mxPoint x="995" y="340" />
+              <mxPoint x="420" y="340" />
+              <mxPoint x="420" y="215" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="app-smtp-label" value="SMTP · 加密连接" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#536873;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="932.0" y="306" width="136" height="28" />
+        </mxCell>
+        <mxCell id="nginx-resources" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#6c858f;strokeWidth=1.8;endArrow=block;endFill=1;dashed=1;dashPattern=7 5;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" source="nginx" target="web-resources">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="640" y="530" />
+            <mxPoint as="targetPoint" x="640" y="800" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nginx-resources-label" value="只读挂载" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#536873;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="600.0" y="666" width="80" height="28" />
+        </mxCell>
+        <mxCell id="app-images" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#6c858f;strokeWidth=1.8;endArrow=block;endFill=1;dashed=1;dashPattern=7 5;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" source="app" target="image-volume">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="995" y="530" />
+            <mxPoint as="targetPoint" x="995" y="800" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="app-images-label" value="读写挂载" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#536873;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="955.0" y="666" width="80" height="28" />
+        </mxCell>
+        <mxCell id="db-data" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#6c858f;strokeWidth=1.8;endArrow=block;endFill=1;dashed=1;dashPattern=7 5;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" source="postgres" target="db-volume">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1350" y="530" />
+            <mxPoint as="targetPoint" x="1350" y="800" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="db-data-label" value="持久化挂载" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#536873;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1302.0" y="666" width="96" height="28" />
+        </mxCell>
+        <mxCell id="legend" value="实线：网络通信    虚线：资源挂载    密码、SMTP 凭据和服务端密钥通过部署配置注入。" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#536873;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="1041" width="1490" height="28" />
+        </mxCell>
+        <mxCell id="status" value="当前 compose.dev.yaml 仅定义开发用 PostgreSQL；本图是目标部署方案，尚未验证完整部署。" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#536873;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="1071" width="1490" height="28" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
