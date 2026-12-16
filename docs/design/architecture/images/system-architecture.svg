@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg aria-labelledby="svg-title svg-desc" xmlns="http://www.w3.org/2000/svg" width="1580" height="1280" viewBox="0 0 1580 1280" role="img">
+  <title id="svg-title">拾页 · 系统架构图</title>
+  <desc id="svg-desc">根据用户提供的 architecture.drawio 第一页导出，保留源文件文字、位置及连线。</desc>
+  <metadata>source-sha256:0aa0f6f70832498186b1ec53b9fb2d543a8f792c5ef0ed915333bc699eb048ea</metadata>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6c858f" />
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#ffffff" />
+  <g font-family="Microsoft YaHei, Segoe UI, sans-serif">
+    <text font-size="32.0" font-weight="600" text-anchor="start" data-cell="title" id="title-text-0" x="60.0" y="92.2" fill="#172c36">拾页 · 系统架构图</text>
+    <rect stroke-width="1.5" id="backend-box" x="60.0" y="300.0" width="1080.0" height="710.0" fill="#ffffff" stroke="#b9c9cf" rx="56.8" />
+    <text font-size="20.0" font-weight="600" text-anchor="start" data-cell="backend" id="backend-text-0" x="82.0" y="335.0" fill="#172c36" data-box="backend-box">后端应用 · 一个 Spring Boot 进程</text>
+    <rect stroke-width="1.5" id="modules-box" x="90.0" y="475.0" width="690.0" height="235.0" fill="#f6f8f9" stroke="#b9c9cf" rx="18.8" />
+    <text font-size="20.0" font-weight="600" text-anchor="start" data-cell="modules" id="modules-text-0" x="112.0" y="510.0" fill="#172c36" data-box="modules-box">业务模块 · 应用服务</text>
+    <rect stroke-width="1.5" id="browser-box" x="60.0" y="140.0" width="440.0" height="100.0" fill="#ffffff" stroke="#b9c9cf" rx="8.0" />
+    <text font-size="19.0" font-weight="600" text-anchor="middle" data-cell="browser" id="browser-text-0" x="280.0" y="166.25" fill="#172c36" data-box="browser-box">浏览器 · Vue 3 + TypeScript</text>
+    <text font-size="16.0" font-weight="400" text-anchor="middle" data-cell="browser" id="browser-text-1" x="280.0" y="195.6" fill="#536873" data-box="browser-box">访客 / 学生 / 管理员</text>
+    <text font-size="16.0" font-weight="400" text-anchor="middle" data-cell="browser" id="browser-text-2" x="280.0" y="226.0" fill="#536873" data-box="browser-box">教材广场 / 发布管理 / 预约私聊 / 治理后台</text>
+    <rect stroke-width="1.5" id="nginx-box" x="650.0" y="140.0" width="490.0" height="100.0" fill="#ffffff" stroke="#b9c9cf" rx="8.0" />
+    <text font-size="19.0" font-weight="600" text-anchor="middle" data-cell="nginx" id="nginx-text-0" x="895.0" y="181.45000000000002" fill="#172c36" data-box="nginx-box">统一入口 · Nginx</text>
+    <text font-size="16.0" font-weight="400" text-anchor="middle" data-cell="nginx" id="nginx-text-1" x="895.0" y="210.8" fill="#536873" data-box="nginx-box">HTTPS / 前端静态资源 / 同源反向代理</text>
+    <rect stroke-width="1.5" id="api-box" x="90.0" y="360.0" width="1020.0" height="70.0" fill="#edf7f5" stroke="#126e68" rx="5.6" />
+    <text font-size="19.0" font-weight="600" text-anchor="middle" data-cell="api" id="api-text-0" x="600.0" y="386.45" fill="#172c36" data-box="api-box">接口与安全边界</text>
+    <text font-size="16.0" font-weight="400" text-anchor="middle" data-cell="api" id="api-text-1" x="600.0" y="415.8" fill="#536873" data-box="api-box">请求编号 / 会话认证 / 角色校验 / CSRF / 参数校验 / 统一响应</text>
+    <rect stroke-width="1.5" id="auth-box" x="110.0" y="520.0" width="210.0" height="75.0" fill="#ffffff" stroke="#b9c9cf" rx="6.0" />
+    <text font-size="19.0" font-weight="600" text-anchor="middle" data-cell="auth" id="auth-text-0" x="215.0" y="548.9499999999999" fill="#172c36" data-box="auth-box">账号认证</text>
+    <text font-size="14.0" font-weight="400" text-anchor="middle" data-cell="auth" id="auth-text-1" x="215.0" y="577.5999999999999" fill="#536873" data-box="auth-box">验证码 / 注册登录 / 会话</text>
+    <rect stroke-width="1.5" id="query-box" x="330.0" y="520.0" width="210.0" height="75.0" fill="#ffffff" stroke="#b9c9cf" rx="6.0" />
+    <text font-size="19.0" font-weight="600" text-anchor="middle" data-cell="query" id="query-text-0" x="435.0" y="548.9499999999999" fill="#172c36" data-box="query-box">教材查询</text>
+    <text font-size="14.0" font-weight="400" text-anchor="middle" data-cell="query" id="query-text-1" x="435.0" y="577.5999999999999" fill="#536873" data-box="query-box">检索 / 详情 / 定价参考</text>
+    <rect stroke-width="1.5" id="listing-box" x="550.0" y="520.0" width="210.0" height="75.0" fill="#ffffff" stroke="#b9c9cf" rx="6.0" />
+    <text font-size="19.0" font-weight="600" text-anchor="middle" data-cell="listing" id="listing-text-0" x="655.0" y="548.9499999999999" fill="#172c36" data-box="listing-box">教材管理</text>
+    <text font-size="14.0" font-weight="400" text-anchor="middle" data-cell="listing" id="listing-text-1" x="655.0" y="577.5999999999999" fill="#536873" data-box="listing-box">发布 / 编辑 / 下架售出</text>
+    <rect stroke-width="1.5" id="reservation-box" x="110.0" y="615.0" width="210.0" height="75.0" fill="#ffffff" stroke="#b9c9cf" rx="6.0" />
+    <text font-size="19.0" font-weight="600" text-anchor="middle" data-cell="reservation" id="reservation-text-0" x="215.0" y="643.9499999999999" fill="#172c36" data-box="reservation-box">预约交易</text>
+    <text font-size="14.0" font-weight="400" text-anchor="middle" data-cell="reservation" id="reservation-text-1" x="215.0" y="672.5999999999999" fill="#536873" data-box="reservation-box">发起 / 接受 / 取消完成</text>
+    <rect stroke-width="1.5" id="chat-box" x="330.0" y="615.0" width="210.0" height="75.0" fill="#ffffff" stroke="#b9c9cf" rx="6.0" />
+    <text font-size="19.0" font-weight="600" text-anchor="middle" data-cell="chat" id="chat-text-0" x="435.0" y="643.9499999999999" fill="#172c36" data-box="chat-box">预约私聊</text>
+    <text font-size="14.0" font-weight="400" text-anchor="middle" data-cell="chat" id="chat-text-1" x="435.0" y="672.5999999999999" fill="#536873" data-box="chat-box">消息 / 历史 / 已读进度</text>
+    <rect stroke-width="1.5" id="moderation-box" x="550.0" y="615.0" width="210.0" height="75.0" fill="#ffffff" stroke="#b9c9cf" rx="6.0" />
+    <text font-size="19.0" font-weight="600" text-anchor="middle" data-cell="moderation" id="moderation-text-0" x="655.0" y="643.9499999999999" fill="#172c36" data-box="moderation-box">平台治理</text>
+    <text font-size="14.0" font-weight="400" text-anchor="middle" data-cell="moderation" id="moderation-text-1" x="655.0" y="672.5999999999999" fill="#536873" data-box="moderation-box">举报 / 封禁解封 / 处置记录</text>
+    <rect stroke-width="1.5" id="support-box" x="820.0" y="475.0" width="290.0" height="235.0" fill="#ffffff" stroke="#b9c9cf" rx="18.8" />
+    <text font-size="19.0" font-weight="600" text-anchor="middle" data-cell="support" id="support-text-0" x="965.0" y="538.35" fill="#172c36" data-box="support-box">公共能力 · 通知模块</text>
+    <text font-size="16.0" font-weight="400" text-anchor="middle" data-cell="support" id="support-text-1" x="965.0" y="567.7" fill="#536873" data-box="support-box">图片管理 / 受控访问</text>
+    <text font-size="16.0" font-weight="400" text-anchor="middle" data-cell="support" id="support-text-2" x="965.0" y="598.1" fill="#536873" data-box="support-box">邮件适配器 / 业务通知任务</text>
+    <text font-size="16.0" font-weight="400" text-anchor="middle" data-cell="support" id="support-text-3" x="965.0" y="628.5000000000001" fill="#536873" data-box="support-box">日志 / 到期解封 / 资源清理</text>
+    <text font-size="16.0" font-weight="400" text-anchor="middle" data-cell="support" id="support-text-4" x="965.0" y="658.9000000000001" fill="#536873" data-box="support-box">到期解封调用治理用例</text>
+    <rect stroke-width="1.5" id="rules-box" x="90.0" y="765.0" width="690.0" height="72.0" fill="#edf7f5" stroke="#126e68" rx="5.76" />
+    <text font-size="19.0" font-weight="600" text-anchor="middle" data-cell="rules" id="rules-text-0" x="435.0" y="792.4499999999999" fill="#172c36" data-box="rules-box">业务规则与事务边界</text>
+    <text font-size="16.0" font-weight="400" text-anchor="middle" data-cell="rules" id="rules-text-1" x="435.0" y="821.8" fill="#536873" data-box="rules-box">对象权限 / 状态转换 / 跨模块联动 / 事务控制</text>
+    <rect stroke-width="1.5" id="data-box" x="90.0" y="890.0" width="1020.0" height="66.0" fill="#ffffff" stroke="#b9c9cf" rx="5.28" />
+    <text font-size="19.0" font-weight="600" text-anchor="middle" data-cell="data" id="data-text-0" x="600.0" y="914.4499999999999" fill="#172c36" data-box="data-box">数据访问 · MyBatis</text>
+    <text font-size="16.0" font-weight="400" text-anchor="middle" data-cell="data" id="data-text-1" x="600.0" y="943.8" fill="#536873" data-box="data-box">业务查询 / 行锁 / 持久化</text>
+    <rect stroke-width="1.5" id="db-box" x="90.0" y="1085.0" width="1020.0" height="100.0" fill="#ffffff" stroke="#b9c9cf" rx="8.0" />
+    <text font-size="19.0" font-weight="600" text-anchor="middle" data-cell="db" id="db-text-0" x="600.0" y="1111.25" fill="#172c36" data-box="db-box">PostgreSQL</text>
+    <text font-size="16.0" font-weight="400" text-anchor="middle" data-cell="db" id="db-text-1" x="600.0" y="1140.6" fill="rgb(83, 104, 115)" data-box="db-box">账号 / 教材 / 预约 / 私聊 / 治理 / 会话 / 通知任务</text>
+    <text font-size="19.0" font-weight="600" text-anchor="start" data-cell="external-title" id="external-title-text-0" x="1280.0" y="335.15" fill="#172c36">外部依赖与图片存储</text>
+    <rect stroke-width="1.5" id="smtp-box" x="1220.0" y="485.0" width="300.0" height="90.0" fill="#ffffff" stroke="#b9c9cf" rx="7.2" />
+    <text font-size="19.0" font-weight="600" text-anchor="middle" data-cell="smtp" id="smtp-text-0" x="1370.0" y="521.4499999999999" fill="#172c36" data-box="smtp-box">外部邮件服务</text>
+    <text font-size="16.0" font-weight="400" text-anchor="middle" data-cell="smtp" id="smtp-text-1" x="1370.0" y="550.8" fill="#536873" data-box="smtp-box">SMTP · 验证码与业务通知</text>
+    <rect stroke-width="1.5" id="images-box" x="1220.0" y="612.0" width="300.0" height="90.0" fill="#ffffff" stroke="#b9c9cf" rx="7.2" />
+    <text font-size="19.0" font-weight="600" text-anchor="middle" data-cell="images" id="images-text-0" x="1370.0" y="648.4499999999999" fill="#172c36" data-box="images-box">图片持久化目录</text>
+    <text font-size="16.0" font-weight="400" text-anchor="middle" data-cell="images" id="images-text-1" x="1370.0" y="677.8" fill="#536873" data-box="images-box">经后端校验与授权后访问</text>
+    <path stroke-width="1.8" marker-end="url(#arrow)" stroke-linejoin="round" id="browser-entry" d="M 500 190 L 650 190" fill="none" stroke="#6c858f" />
+    <rect stroke-width="0" id="browser-entry-label-box" x="547.0" y="151.0" width="56.0" height="28.0" fill="#ffffff" stroke="none" />
+    <text font-size="16.0" font-weight="400" text-anchor="middle" data-cell="browser-entry-label" id="browser-entry-label-text-0" x="575.0" y="170.6" fill="#536873">HTTPS</text>
+    <path stroke-width="1.8" marker-end="url(#arrow)" stroke-linejoin="round" id="entry-api" d="M 895 240 L 895 360" fill="none" stroke="#6c858f" />
+    <rect stroke-width="0" id="entry-api-label-box" x="779.0" y="257.0" width="232.0" height="28.0" fill="#ffffff" stroke="none" />
+    <text font-size="16.0" font-weight="400" text-anchor="middle" data-cell="entry-api-label" id="entry-api-label-text-0" x="895.0" y="276.6" fill="#536873">/api/v1 · API / 轮询 / 图片</text>
+    <path stroke-width="1.8" marker-end="url(#arrow)" stroke-linejoin="round" id="api-modules" d="M 435 430 L 435 475" fill="none" stroke="#6c858f" />
+    <rect stroke-width="0" id="api-modules-label-box" x="450.0" y="437.0" width="80.0" height="28.0" fill="#ffffff" stroke="none" />
+    <text font-size="16.0" font-weight="400" text-anchor="middle" data-cell="api-modules-label" id="api-modules-label-text-0" x="490.0" y="456.6" fill="#536873">调用用例</text>
+    <path stroke-width="1.8" marker-end="url(#arrow)" stroke-linejoin="round" id="modules-support" d="M 780 570 L 820 570" fill="none" stroke="#6c858f" stroke-dasharray="7 5" />
+    <path stroke-width="1.8" marker-end="url(#arrow)" stroke-linejoin="round" id="modules-rules" d="M 435 710 L 435 765" fill="none" stroke="#6c858f" />
+    <path stroke-width="1.8" marker-end="url(#arrow)" stroke-linejoin="round" id="rules-data" d="M 435 837 L 435 890" fill="none" stroke="#6c858f" />
+    <path stroke-width="1.8" marker-end="url(#arrow)" stroke-linejoin="round" id="support-data" d="M 965 710 L 965 890" fill="none" stroke="#6c858f" stroke-dasharray="7 5" />
+    <rect stroke-width="0" id="support-data-label-box" x="893.0" y="788.0" width="144.0" height="28.0" fill="#ffffff" stroke="none" />
+    <text font-size="16.0" font-weight="400" text-anchor="middle" data-cell="support-data-label" id="support-data-label-text-0" x="965.0" y="807.6" fill="#536873">任务与结果持久化</text>
+    <path stroke-width="1.8" marker-end="url(#arrow)" stroke-linejoin="round" id="data-db" d="M 600 956 L 600 1085" fill="none" stroke="#6c858f" />
+    <rect stroke-width="0" id="data-db-label-box" x="528.0" y="1032.0" width="144.0" height="28.0" fill="#ffffff" stroke="none" />
+    <text font-size="16.0" font-weight="400" text-anchor="middle" data-cell="data-db-label" id="data-db-label-text-0" x="600.0" y="1051.6" fill="#536873">SQL / 数据库事务</text>
+    <path stroke-width="1.8" marker-end="url(#arrow)" stroke-linejoin="round" id="support-smtp" d="M 1110 530 L 1170 530 L 1220 530" fill="none" stroke="#6c858f" />
+    <rect stroke-width="0" id="support-smtp-label-box" x="1141.0" y="489.0" width="48.0" height="28.0" fill="#ffffff" stroke="none" />
+    <text font-size="16.0" font-weight="400" text-anchor="middle" data-cell="support-smtp-label" id="support-smtp-label-text-0" x="1165.0" y="508.6" fill="#536873">SMTP</text>
+    <rect stroke-width="0" id="support-images-label-box" x="1132.0" y="616.0" width="80.0" height="28.0" fill="#ffffff" stroke="none" />
+    <text font-size="16.0" font-weight="400" text-anchor="middle" data-cell="support-images-label" id="support-images-label-text-0" x="1172.0" y="635.6" fill="#536873">受控读写</text>
+    <text font-size="16.0" font-weight="400" text-anchor="start" data-cell="legend" id="legend-text-0" x="60.0" y="1230.6" fill="#536873">实线：请求与数据访问    虚线：应用内部协作    分层表示职责，不表示独立部署或固定代码目录。</text>
+    <path stroke-width="1.8" marker-end="url(#arrow)" stroke-linejoin="round" id="DzwNV7W18QWzQ18UFVBJ-2" d="M 1110 656 L 1170 656 L 1220 656" fill="none" stroke="#6c858f" />
+  </g>
+</svg>
