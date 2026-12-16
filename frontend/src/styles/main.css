@@ -221,6 +221,29 @@ p {
   font-size: 12px;
   white-space: nowrap;
 }
+.account-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.account-actions a {
+  max-width: 8em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+.account-actions button,
+.password-field button {
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  padding: 6px 0;
+}
+.account-actions button:hover {
+  text-decoration: underline;
+}
 .icon-button {
   display: inline-grid;
   place-items: center;
@@ -1457,29 +1480,51 @@ input[type='radio'] {
 .auth-form > .notice {
   margin-top: 0;
 }
-.input-with-action {
-  display: flex;
-  gap: 8px;
+.password-field,
+.email-field {
+  position: relative;
 }
-.input-with-action input {
-  flex: 1;
+.password-field input {
+  padding-right: 46px;
 }
-.input-with-action button {
-  flex-shrink: 0;
-  border: 1px solid var(--color-border);
-  background: #f2f4ec;
+.password-field input::-ms-reveal {
+  display: none;
+}
+.password-field button {
+  position: absolute;
+  inset: 1px 2px 1px auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  color: var(--color-muted);
+  border-radius: var(--radius-control);
+}
+.password-field button:hover {
   color: var(--color-primary);
-  border-radius: 8px;
-  padding-inline: 10px;
-  font-size: 11px;
 }
-.form-preview-note {
+.email-completion {
+  position: absolute;
+  inset: 1px 14px;
   display: flex;
   align-items: center;
-  gap: 7px;
-  margin-top: 22px;
-  color: #909985;
-  font-size: 10px;
+  overflow: clip;
+  pointer-events: none;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.email-completion span {
+  flex: none;
+  visibility: hidden;
+}
+.email-suggestion {
+  flex: none;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #959b98;
+  pointer-events: auto;
 }
 
 /* 组件参考与开发工具 */
@@ -1782,6 +1827,13 @@ input[type='radio'] {
   }
   .login-link > span {
     display: none;
+  }
+  .account-actions {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .account-actions a {
+    max-width: 12vw;
   }
   .hero {
     grid-template-columns: 1fr;

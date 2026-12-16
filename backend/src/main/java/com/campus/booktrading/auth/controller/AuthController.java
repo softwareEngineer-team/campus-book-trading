@@ -1,10 +1,13 @@
 package com.campus.booktrading.auth.controller;
 
+import com.campus.booktrading.auth.dto.LoginRequest;
 import com.campus.booktrading.auth.model.CurrentUser;
+import com.campus.booktrading.auth.service.LoginService;
 import com.campus.booktrading.auth.service.SessionService;
 import com.campus.booktrading.common.response.ApiResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -13,6 +16,7 @@ import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -22,15 +26,31 @@ import java.util.Map;
 @RequestMapping("/api/v1/auth")
 public class AuthController {
 
+    private final LoginService loginService;
     private final SessionService sessionService;
     private final CookieCsrfTokenRepository csrfTokenRepository;
 
     public AuthController(
+            LoginService loginService,
             SessionService sessionService,
             CookieCsrfTokenRepository csrfTokenRepository
     ) {
+        this.loginService = loginService;
         this.sessionService = sessionService;
         this.csrfTokenRepository = csrfTokenRepository;
+    }
+
+    @PostMapping("/login")
+    public ApiResponse<CurrentUser> login(
+            @Valid @RequestBody LoginRequest credentials,
+            @CookieValue(name = SessionService.COOKIE_NAME, required = false) String previousToken,
+            HttpServletRequest request,
+            HttpServletResponse response
+    ) {
+        var session = loginService.login(credentials, previousToken);
+        response.addHeader(HttpHeaders.SET_COOKIE, sessionService.sessionCookie(session).toString());
+        csrfTokenRepository.saveToken(null, request, response);
+        return ApiResponse.success(session.user());
     }
 
     /**

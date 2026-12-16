@@ -4,6 +4,8 @@ import { RouterLink, useRoute } from 'vue-router'
 import AppIcon from '../components/AppIcon.vue'
 import BookCover from '../components/BookCover.vue'
 import { conditionLabels, demoBooks, statusLabels } from '../data/demo'
+import { useAuthStore } from '../stores/auth'
+const auth = useAuthStore()
 const route = useRoute()
 const book = computed(() => demoBooks.find((item) => item.id === Number(route.params.id)))
 </script>
@@ -53,7 +55,13 @@ const book = computed(() => demoBooks.find((item) => item.id === Number(route.pa
             >当前为示例详情，不会创建真实预约。预约确认后，双方可沟通线下交接。</span
           >
         </div>
-        <button class="button button-primary" disabled>
+        <RouterLink
+          v-if="book.status === 'ON_SALE' && !auth.user"
+          :to="{ name: 'login', query: { redirect: route.fullPath } }"
+          class="button button-primary"
+          >登录查看详情</RouterLink
+        >
+        <button v-else class="button button-primary" disabled>
           {{ book.status === 'RESERVED' ? '已被预约' : '预约购买 · 待接入' }}
         </button>
       </section>

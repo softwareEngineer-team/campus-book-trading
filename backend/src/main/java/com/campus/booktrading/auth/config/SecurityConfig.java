@@ -21,6 +21,8 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfFilter;
@@ -33,6 +35,11 @@ import java.util.List;
 
 @Configuration
 public class SecurityConfig {
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new Argon2PasswordEncoder(16, 32, 1, 19 * 1024, 2);
+    }
 
     /**
      * 安全过滤器和退出接口共用的CSRF令牌管理组件。
@@ -74,6 +81,7 @@ public class SecurityConfig {
                                 "/api/v1/system/status",
                                 "/api/v1/auth/csrf"
                         ).permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/auth/login").permitAll()
                         .requestMatchers(
                                 "/api/v1/admin/**"
                         ).hasRole("ADMIN")
@@ -134,6 +142,7 @@ public class SecurityConfig {
 
                 if (user != null) {
                     if (!"NORMAL".equals(user.status())) {
+                        response.addHeader("Set-Cookie", sessionService.expiredCookie().toString());
                         writeError(
                                 response,
                                 jsonMapper,

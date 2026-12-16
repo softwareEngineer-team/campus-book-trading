@@ -1,10 +1,23 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import { RouterLink, RouterView, useRoute } from 'vue-router'
+import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import AppIcon from './components/AppIcon.vue'
+import { useAuthStore } from './stores/auth'
 
 const route = useRoute()
+const router = useRouter()
+const auth = useAuthStore()
+const loggingOut = ref(false)
 const menuOpen = ref(false)
+async function logout() {
+  loggingOut.value = true
+  try {
+    await auth.logout()
+    if (!auth.user && route.meta.requiresAuth) await router.replace('/')
+  } finally {
+    loggingOut.value = false
+  }
+}
 watch(
   () => route.fullPath,
   () => {
@@ -33,9 +46,18 @@ const navigation = [
           }}</RouterLink>
         </nav>
         <div class="header-actions">
-          <RouterLink to="/login" class="login-link"
-            ><AppIcon name="user" :size="17" /><span>登录 / 注册</span></RouterLink
-          ><RouterLink to="/publish" class="button button-primary button-small"
+          <div v-if="auth.user" class="account-actions">
+            <RouterLink to="/me/listings" :title="auth.user.username">{{
+              auth.user.username
+            }}</RouterLink>
+            <button type="button" :disabled="loggingOut" @click="logout">
+              {{ loggingOut ? '退出中' : '退出' }}
+            </button>
+          </div>
+          <RouterLink v-else to="/login" class="login-link" aria-label="登录 / 注册">
+            <AppIcon name="user" :size="17" /><span>登录 / 注册</span>
+          </RouterLink>
+          <RouterLink to="/publish" class="button button-primary button-small"
             ><AppIcon name="plus" :size="17" />发布教材</RouterLink
           ><button
             class="icon-button mobile-menu-button"
@@ -55,7 +77,15 @@ const navigation = [
         }}</RouterLink>
       </nav>
     </header>
-    <main id="main-content" class="site-main"><RouterView /></main>
+    <main id="main-content" class="site-main">
+      <div v-if="auth.notice" class="container notice notice-error" role="alert">
+        {{ auth.notice }}
+        <button class="icon-button" type="button" aria-label="关闭提示" @click="auth.notice = ''">
+          <AppIcon name="close" :size="14" />
+        </button>
+      </div>
+      <RouterView />
+    </main>
     <footer class="site-footer">
       <div class="container footer-inner">
         <div>

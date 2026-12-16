@@ -36,24 +36,34 @@ function isApiResponse(value: unknown): value is ApiResponse<unknown> {
   )
 }
 
-export async function get<T>(path: string): Promise<T> {
+export function get<T>(path: string): Promise<T> {
+  return request<T>(path, { method: 'GET' })
+}
+
+export async function post<T>(path: string, body?: object): Promise<T> {
+  // 登录和退出后令牌会被清除，每次写入前取当前的 CSRF 令牌。
+  const csrf = await get<{ headerName: string; token: string }>('/auth/csrf')
+  return request<T>(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', [csrf.headerName]: csrf.token },
+    body: JSON.stringify(body),
+  })
+}
+
+async function request<T>(path: string, options: RequestInit): Promise<T> {
   let response: Response
 
   try {
     response = await fetch(`/api/v1${path}`, {
-      method: 'GET',
+      ...options,
       credentials: 'same-origin',
       headers: {
         Accept: 'application/json',
+        ...options.headers,
       },
     })
   } catch {
-    throw new ApiError(
-      '无法连接服务器，请检查网络或后端是否启动',
-      0,
-      'NETWORK_ERROR',
-      null,
-    )
+    throw new ApiError('无法连接服务器，请检查网络或后端是否启动', 0, 'NETWORK_ERROR', null)
   }
 
   const requestId = response.headers.get('X-Request-Id')
@@ -63,30 +73,15 @@ export async function get<T>(path: string): Promise<T> {
   try {
     result = await response.json()
   } catch {
-    throw new ApiError(
-      '服务器返回的数据格式异常',
-      response.status,
-      'INVALID_RESPONSE',
-      requestId,
-    )
+    throw new ApiError('服务器返回的数据格式异常', response.status, 'INVALID_RESPONSE', requestId)
   }
 
   if (!isApiResponse(result)) {
-    throw new ApiError(
-      '服务器响应不符合约定格式',
-      response.status,
-      'INVALID_RESPONSE',
-      requestId,
-    )
+    throw new ApiError('服务器响应不符合约定格式', response.status, 'INVALID_RESPONSE', requestId)
   }
 
   if (!response.ok || result.code !== 'OK') {
-    throw new ApiError(
-      result.message || '请求失败',
-      response.status,
-      result.code || 'REQUEST_FAILED',
-      result.requestId || requestId,
-    )
+    throw new ApiError(result.message, response.status, result.code, result.requestId)
   }
 
   return result.data as T
