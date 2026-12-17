@@ -7,6 +7,7 @@ export interface Listing {
   status: 'ON_SALE' | 'RESERVED' | 'SOLD' | 'WITHDRAWN'
   seller: string
   sellerId?: number
+  activeReservationId?: number | null
   author?: string | null
   edition?: string | null
   course?: string | null

@@ -6,6 +6,8 @@ import BookCover from '../components/BookCover.vue'
 import { conditionLabels, statusLabels } from '../data/demo'
 import { getListing, imageUrl, type Listing } from '../api/listings'
 import { useAuthStore } from '../stores/auth'
+import { applyReservation } from '../api/reservations'
+import { ApiError } from '../api/http'
 
 const auth = useAuthStore()
 const route = useRoute()
@@ -40,7 +42,35 @@ async function load() {
   }
 }
 
-watch(() => route.params.id, load, { immediate: true })
+const applying = ref(false)
+const feedback = ref('')
+
+async function apply() {
+  const target = book.value
+  if (!target || applying.value) return
+  applying.value = true
+  feedback.value = ''
+  try {
+    const reservation = await applyReservation(target.id)
+    if (book.value === target) target.activeReservationId = reservation.id
+  } catch (e) {
+    if (book.value !== target) return
+    feedback.value = e instanceof Error ? e.message : '申请失败'
+    if (e instanceof ApiError && e.status === 409) await load()
+    if (e instanceof ApiError && e.status === 401) await auth.restore()
+  } finally {
+    applying.value = false
+  }
+}
+
+watch(
+  [() => route.params.id, () => auth.user?.id],
+  () => {
+    feedback.value = ''
+    load()
+  },
+  { immediate: true },
+)
 
 onUnmounted(() => {
   ++request
@@ -92,9 +122,7 @@ onUnmounted(() => {
           </span>
         </div>
 
-        <p class="detail-author">
-          {{ book.author || '作者未填写' }} · {{ book.publisher }}
-        </p>
+        <p class="detail-author">{{ book.author || '作者未填写' }} · {{ book.publisher }}</p>
 
         <p class="detail-price">
           <small>¥</small>{{ Number(book.price).toFixed(2) }}
@@ -139,29 +167,36 @@ onUnmounted(() => {
           {{ book.description || '卖家暂未填写使用情况说明。' }}
         </p>
 
-        <div class="notice">
-          <AppIcon name="info" :size="18" />
-          <span>预约申请暂未开放。</span>
-        </div>
-
+        <p v-if="feedback" class="notice notice-error" role="alert">{{ feedback }}</p>
         <RouterLink
-          v-if="book.status === 'ON_SALE' && !auth.user"
+          v-if="book.activeReservationId"
+          class="button button-secondary"
+          :to="'/reservations/' + book.activeReservationId"
+        >
+          已申请 · 查看预约
+        </RouterLink>
+        <button v-else-if="book.status !== 'ON_SALE'" class="button button-primary" disabled>
+          {{ statusLabels[book.status] }}
+        </button>
+        <RouterLink
+          v-else-if="!auth.user"
           :to="{ name: 'login', query: { redirect: route.fullPath } }"
           class="button button-primary"
         >
-          登录账号
+          登录后申请预约
         </RouterLink>
 
-        <button v-else class="button button-primary" type="button" disabled>
-          {{
-            book.status === 'RESERVED'
-              ? '已被预约'
-              : book.status === 'SOLD'
-                ? '已售出'
-                : book.status === 'WITHDRAWN'
-                  ? '已下架'
-                  : '预约购买 · 暂未开放'
-          }}
+        <button v-else-if="book.sellerId === auth.user.id" class="button button-primary" disabled>
+          不能预约自己的教材
+        </button>
+        <button
+          v-else
+          class="button button-primary"
+          type="button"
+          :disabled="applying"
+          @click="apply"
+        >
+          {{ applying ? '正在申请…' : '申请预约' }}
         </button>
       </section>
     </div>
@@ -170,9 +205,7 @@ onUnmounted(() => {
       <AppIcon name="book" :size="32" />
       <h1>没有找到这本教材</h1>
       <p>教材链接可能有误，请返回广场查看。</p>
-      <RouterLink class="button button-primary" to="/">
-        返回教材广场
-      </RouterLink>
+      <RouterLink class="button button-primary" to="/"> 返回教材广场 </RouterLink>
     </section>
   </div>
 </template>
