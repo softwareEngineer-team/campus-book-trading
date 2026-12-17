@@ -12,12 +12,18 @@ import java.time.Instant;
 @Mapper
 public interface SessionMapper {
 
+    @Select("SELECT password_hash FROM public.users WHERE email = #{email}")
+    String findPasswordHash(@Param("email") String email);
+
     @Select("""
             SELECT id, username, role, status
             FROM public.users
-            WHERE id = #{userId}
+            WHERE email = #{email} AND password_hash = #{verifiedHash}
             """)
-    CurrentUser findUserById(@Param("userId") long userId);
+    CurrentUser findVerifiedUser(
+            @Param("email") String email,
+            @Param("verifiedHash") String verifiedHash
+    );
 
     @Select("""
             SELECT u.id, u.username, u.role, u.status

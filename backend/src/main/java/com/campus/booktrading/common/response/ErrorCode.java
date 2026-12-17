@@ -6,6 +6,7 @@ public enum ErrorCode {
 
     VALIDATION_ERROR(HttpStatus.BAD_REQUEST, "请求参数不合法"),
     UNAUTHENTICATED(HttpStatus.UNAUTHORIZED, "请先登录"),
+    INVALID_CREDENTIALS(HttpStatus.UNAUTHORIZED, "邮箱或密码错误"),
     ACCESS_DENIED(HttpStatus.FORBIDDEN, "无权执行此操作"),
     ACCOUNT_BANNED(HttpStatus.FORBIDDEN, "账号已封禁"),
     RESOURCE_NOT_FOUND(HttpStatus.NOT_FOUND, "资源不存在或不可访问"),

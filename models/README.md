@@ -10,22 +10,23 @@
 
 | 类型 | 源文件 | 图片 |
 |---|---|---|
-| 类图（4 张） | [class/](class/) | [class/images/](class/images/) |
+| 总类图（1 张，17 个分析类） | [analysis-class.mmd](class/analysis-class.mmd) | [类图.svg](class/images/类图.svg) |
 | 状态图（4 张） | [state/](state/) | [state/images/](state/images/) |
 | 顺序图（13 张） | [sequence/](sequence/) | [sequence/images/](sequence/images/) |
 
 ## 文件索引
 
-### 类图
+### 总类图与汇总预览
 
-| 编号 | 源码 | 图片 |
-|---|---|---|
-| CL-01 | [CL-01-textbook-management.mmd](class/CL-01-textbook-management.mmd) | [查看](<class/images/CL-01 教材管理类图.svg>) |
-| CL-02 | [CL-02-reservation-trading.mmd](class/CL-02-reservation-trading.mmd) | [查看](<class/images/CL-02 预约交易类图.svg>) |
-| CL-03 | [CL-03-governance.mmd](class/CL-03-governance.mmd) | [查看](<class/images/CL-03 平台治理类图.svg>) |
-| CL-04 | [CL-04-auth-notification.mmd](class/CL-04-auth-notification.mmd) | [查看](<class/images/CL-04 身份认证与消息通知类图.svg>) |
+| 编号 | 模型 | 源码 | 图片 |
+|---|---|---|---|
+| CL-01 | 总分析类图（17 类：10 个实体类、7 个控制类） | [analysis-class.mmd](class/analysis-class.mmd) | [类图.svg](class/images/类图.svg) |
 
+![CL-01 总分析类图：17 个分析类](class/images/类图.svg)
 
+总图统一表达身份认证与通知、教材管理、预约交易、平台治理四个业务领域。领域颜色仅用于分组，不代表四张独立类图；SVG 治理区的“用户账号（同一类）”是 User 的视觉引用，不增加类数量。源码逐项列出属性与操作，SVG 为同一模型的手工排版预览，部分操作采用合并文字显示。
+
+修改总图后，应同步核对源码、SVG、[需求追溯矩阵](docs/需求追溯矩阵.md)及[分析类职责与约束](docs/分析类职责与约束.md)。顺序图和状态图编号沿用原编号。
 
 ### 顺序图
 

@@ -1,15 +1,41 @@
 <script setup lang="ts">
-import { reactive, ref, watch } from 'vue'
+import { ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import AppIcon from '../components/AppIcon.vue'
+import SchoolEmailInput from '../components/SchoolEmailInput.vue'
+import { useAuthStore } from '../stores/auth'
+import { ApiError } from '../api/http'
+import { loginDestination } from '../router'
 
+const auth = useAuthStore()
+const route = useRoute()
+const router = useRouter()
 const mode = ref<'login' | 'register'>('login')
-const form = reactive({ email: '', password: '', username: '', code: '' })
+const email = ref('')
+const password = ref('')
+const visible = ref(false)
+const submitting = ref(false)
 const message = ref('')
 watch(mode, () => {
   message.value = ''
+  password.value = ''
+  visible.value = false
 })
-function previewForm() {
-  message.value = '表单格式校验通过。当前为页面参考，尚未接入账号接口，未创建账号或登录会话。'
+
+async function login() {
+  if (submitting.value) return
+  submitting.value = true
+  message.value = ''
+  try {
+    await auth.login(email.value, password.value)
+    password.value = ''
+    await router.replace(loginDestination(route.query.redirect))
+  } catch (error) {
+    if (!(error instanceof ApiError)) throw error
+    message.value = error.message
+  } finally {
+    submitting.value = false
+  }
 }
 </script>
 
@@ -29,9 +55,7 @@ function previewForm() {
       <p class="eyebrow">WELCOME TO SHIYE</p>
       <h2>{{ mode === 'login' ? '欢迎回来' : '认识一下，新同学' }}</h2>
       <p class="muted">
-        {{
-          mode === 'login' ? '用邮箱登录，继续你的校园书页。' : '使用学校邮箱，开启教材的下一程。'
-        }}
+        {{ mode === 'login' ? '使用注册邮箱和拾页密码登录。' : '注册将使用学号开头的同济邮箱。' }}
       </p>
       <div class="tabs auth-tabs" aria-label="账号表单切换">
         <button
@@ -45,56 +69,44 @@ function previewForm() {
           type="button"
           :class="{ active: mode === 'register' }"
           :aria-pressed="mode === 'register'"
+          :disabled="submitting"
           @click="mode = 'register'"
         >
           注册
         </button>
       </div>
-      <form class="auth-form" @submit.prevent="previewForm">
-        <label class="field"
-          >学校邮箱<input
-            v-model="form.email"
-            type="email"
-            required
-            maxlength="254"
-            autocomplete="email"
-            placeholder="请输入学校邮箱" /></label
-        ><label v-if="mode === 'register'" class="field"
-          >用户名<input
-            v-model="form.username"
-            required
-            minlength="2"
-            maxlength="20"
-            autocomplete="nickname"
-            placeholder="2～20个字符" /></label
-        ><label v-if="mode === 'register'" class="field"
-          >邮箱验证码<span class="input-with-action"
-            ><input
-              v-model="form.code"
+      <form v-if="mode === 'login'" class="auth-form" @submit.prevent="login">
+        <SchoolEmailInput v-model="email" />
+        <div class="field">
+          <label for="login-password">密码</label>
+          <div class="password-field">
+            <input
+              id="login-password"
+              v-model="password"
+              :type="visible ? 'text' : 'password'"
               required
-              inputmode="numeric"
-              pattern="[0-9]{6}"
-              maxlength="6"
-              autocomplete="one-time-code"
-              placeholder="6位验证码"
-            /><button type="button" disabled>发送待接入</button></span
-          ></label
-        ><label class="field"
-          >密码<input
-            v-model="form.password"
-            type="password"
-            required
-            minlength="6"
-            maxlength="64"
-            :autocomplete="mode === 'login' ? 'current-password' : 'new-password'"
-            placeholder="6～64个字符" /></label
-        ><button type="submit" class="button button-primary button-block">
-          预览{{ mode === 'login' ? '登录' : '注册' }}表单<AppIcon name="arrow" :size="17" />
+              minlength="6"
+              maxlength="64"
+              autocomplete="current-password"
+              placeholder="请输入拾页密码"
+            />
+            <button
+              type="button"
+              :aria-label="visible ? '隐藏密码' : '显示密码'"
+              aria-controls="login-password"
+              @click="visible = !visible"
+            >
+              <AppIcon :name="visible ? 'eyeOff' : 'eye'" :size="19" />
+            </button>
+          </div>
+        </div>
+        <p v-if="message" class="notice notice-error" role="alert">{{ message }}</p>
+        <button type="submit" class="button button-primary button-block" :disabled="submitting">
+          {{ submitting ? '正在登录…' : '登录' }}<AppIcon name="arrow" :size="17" />
         </button>
-        <p v-if="message" class="notice" role="status">{{ message }}</p>
       </form>
-      <p class="form-preview-note">
-        <AppIcon name="info" :size="15" />表单样式参考，暂不提交账号信息。
+      <p v-else class="notice" role="status">
+        <AppIcon name="info" :size="16" />邮箱验证暂未开放，暂时无法注册新账号。
       </p>
     </section>
   </div>

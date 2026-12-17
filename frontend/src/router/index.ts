@@ -1,4 +1,5 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory, START_LOCATION } from 'vue-router'
+import { useAuthStore } from '../stores/auth'
 import ExploreView from '../views/ExploreView.vue'
 
 const router = createRouter({
@@ -20,7 +21,7 @@ const router = createRouter({
       path: '/publish',
       name: 'publish',
       component: () => import('../views/PublishView.vue'),
-      meta: { title: '发布教材' },
+      meta: { title: '发布教材', requiresAuth: true },
     },
     {
       path: '/login',
@@ -33,21 +34,21 @@ const router = createRouter({
       name: 'my-listings',
       component: () => import('../views/WorkspaceView.vue'),
       props: { section: 'listings' },
-      meta: { title: '我的教材' },
+      meta: { title: '我的教材', requiresAuth: true },
     },
     {
       path: '/me/reservations',
       name: 'my-reservations',
       component: () => import('../views/WorkspaceView.vue'),
       props: { section: 'reservations' },
-      meta: { title: '我的预约' },
+      meta: { title: '我的预约', requiresAuth: true },
     },
     {
       path: '/me/reports',
       name: 'my-reports',
       component: () => import('../views/WorkspaceView.vue'),
       props: { section: 'reports' },
-      meta: { title: '我的举报' },
+      meta: { title: '我的举报', requiresAuth: true },
     },
     {
       path: '/reference',
@@ -75,8 +76,27 @@ const router = createRouter({
   },
 })
 
+router.beforeEach(async (to, from) => {
+  const auth = useAuthStore()
+  if (to.meta.requiresAuth || (from === START_LOCATION && !to.redirectedFrom)) {
+    await auth.restore()
+  }
+  if (to.meta.requiresAuth && !auth.user) {
+    return { name: 'login', query: { redirect: to.fullPath } }
+  }
+  if (to.name === 'login' && auth.user) return { name: 'explore' }
+})
+
+export function loginDestination(redirect: unknown) {
+  if (typeof redirect === 'string' && /^\/(?![\\/])/.test(redirect)) {
+    const target = router.resolve(redirect)
+    if (target.meta.requiresAuth || target.name === 'listing-detail') return target.fullPath
+  }
+  return '/'
+}
+
 router.afterEach((to) => {
-  document.title = `${String(to.meta.title || '校园二手教材')} · 拾页`
+  document.title = `${String(to.meta.title)} · 拾页`
 })
 
 export default router
