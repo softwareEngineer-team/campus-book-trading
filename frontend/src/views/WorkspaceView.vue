@@ -4,10 +4,9 @@ import { RouterLink } from 'vue-router'
 import AppIcon from '../components/AppIcon.vue'
 import BookCard from '../components/BookCard.vue'
 import EmptyState from '../components/EmptyState.vue'
-import StatusBadge from '../components/StatusBadge.vue'
 import { demoBooks } from '../data/demo'
 
-const props = defineProps<{ section: 'listings' | 'reservations' | 'reports' }>()
+const props = defineProps<{ section: 'listings' | 'reports' }>()
 const filter = ref('全部')
 watch(
   () => props.section,
@@ -24,12 +23,6 @@ const config = computed(
         description: '每一本分享出去的书，都是知识的又一次出发。',
         tabs: ['全部', '在售', '已预约', '已售出', '已下架'],
       },
-      reservations: {
-        eyebrow: 'MY RESERVATIONS',
-        title: '我的预约',
-        description: '在这里，跟进每一本教材的相遇与交接。',
-        tabs: ['全部', '待确认', '已确认', '已完成', '已取消'],
-      },
       reports: {
         eyebrow: 'MY REPORTS',
         title: '我的举报',
@@ -44,27 +37,6 @@ const myBooks = computed(() =>
       book.seller === '林同学' &&
       (filter.value === '全部' || (filter.value === '在售' && book.status === 'ON_SALE')),
   ),
-)
-const reservations = [
-  {
-    id: '示例预约 001',
-    title: 'Python 程序设计',
-    other: '陈同学',
-    status: '已确认',
-    tone: 'green' as const,
-    description: '预约确认后，可在详情页与对方沟通交接。',
-  },
-  {
-    id: '示例预约 002',
-    title: '大学英语综合教程 2',
-    other: '小周',
-    status: '待确认',
-    tone: 'amber' as const,
-    description: '等待卖家处理；待确认阶段不开放私聊。',
-  },
-]
-const filteredReservations = computed(() =>
-  reservations.filter((item) => filter.value === '全部' || item.status === filter.value),
 )
 </script>
 
@@ -105,26 +77,6 @@ const filteredReservations = computed(() =>
         ><RouterLink to="/publish" class="button button-secondary"
           >去发布教材</RouterLink
         ></EmptyState
-      ></template
-    >
-    <template v-else-if="section === 'reservations'"
-      ><div v-if="filteredReservations.length" class="record-list">
-        <article v-for="item in filteredReservations" :key="item.id" class="surface record-card">
-          <span class="record-icon"><AppIcon name="book" :size="25" /></span>
-          <div class="record-content">
-            <p class="record-caption">{{ item.id }} · 交易同学 {{ item.other }}</p>
-            <h2>{{ item.title }}</h2>
-            <p>{{ item.description }}</p>
-          </div>
-          <StatusBadge :tone="item.tone">{{ item.status }}</StatusBadge>
-        </article>
-      </div>
-      <EmptyState
-        v-else
-        title="暂无这个状态的预约"
-        description="合适的教材，值得多逛一逛。"
-        icon="clock"
-        ><RouterLink to="/" class="button button-secondary">逛逛教材广场</RouterLink></EmptyState
       ></template
     >
     <EmptyState

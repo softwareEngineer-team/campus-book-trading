@@ -39,9 +39,14 @@ const router = createRouter({
     {
       path: '/me/reservations',
       name: 'my-reservations',
-      component: () => import('../views/WorkspaceView.vue'),
-      props: { section: 'reservations' },
+      component: () => import('../views/ReservationsView.vue'),
       meta: { title: '我的预约', requiresAuth: true },
+    },
+    {
+      path: '/reservations/:id',
+      name: 'reservation-detail',
+      component: () => import('../views/ReservationsView.vue'),
+      meta: { title: '预约详情', requiresAuth: true },
     },
     {
       path: '/me/reports',
