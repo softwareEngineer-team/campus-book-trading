@@ -133,6 +133,9 @@ public class ListingService {
       throw new BusinessException(
           user == null ? ErrorCode.UNAUTHENTICATED : ErrorCode.ACCESS_DENIED);
     item.put("images", mapper.photos(id));
+    if (user != null) {
+      item.put("activeReservationId", mapper.activeReservation(id, user.id()));
+    }
     return ApiResponse.success(item);
   }
 }

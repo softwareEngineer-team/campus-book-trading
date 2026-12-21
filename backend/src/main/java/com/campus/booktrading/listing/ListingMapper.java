@@ -17,6 +17,10 @@ public interface ListingMapper {
           + " FROM textbook_listings l JOIN users u ON u.id=l.seller_id WHERE l.id=#{id}")
   Map<String, Object> detail(long id);
 
+  @Select("SELECT id FROM reservations WHERE listing_id=#{listingId} AND buyer_id=#{buyerId}"
+      + " AND status IN ('PENDING','CONFIRMED')")
+  Long activeReservation(long listingId, long buyerId);
+
   @Select("SELECT count(*) FROM reservations WHERE listing_id=#{listingId} AND buyer_id=#{buyerId}")
   int related(@Param("listingId") long listingId, @Param("buyerId") long buyerId);
 

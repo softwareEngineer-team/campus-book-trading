@@ -132,7 +132,7 @@ public class SessionService {
                 .build();
     }
 
-    private void lockBusinessWrites() {
+    public void lockBusinessWrites() {
         Integer lockId = sessionMapper.lockBusinessWrites();
 
         if (lockId == null || lockId != 1) {
