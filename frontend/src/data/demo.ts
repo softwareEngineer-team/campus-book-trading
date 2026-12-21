@@ -20,6 +20,13 @@ export interface DemoBook {
   description: string
 }
 
+export const listingStatusTones = {
+  ON_SALE: 'green',
+  RESERVED: 'amber',
+  SOLD: 'blue',
+  WITHDRAWN: 'neutral',
+} as const
+
 export const statusLabels: Record<ListingStatus, string> = {
   ON_SALE: '在售',
   RESERVED: '已预约',

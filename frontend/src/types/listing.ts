@@ -1,4 +1,6 @@
 export interface Listing {
+  hasPending?: boolean
+  canEdit?: boolean
   id: number
   title: string
   publisher: string

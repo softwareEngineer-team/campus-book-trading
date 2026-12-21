@@ -5,6 +5,11 @@ spring:
   application:
     name: booktrading
 
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
   datasource:
     url: jdbc:postgresql://127.0.0.1:5432/campus_book
     username: campus
@@ -21,3 +26,5 @@ mybatis:
 app:
   session:
     cookie-secure: ${SESSION_COOKIE_SECURE:false}
+  images:
+    directory: ${LISTING_IMAGES_DIRECTORY:./data/listing-images}

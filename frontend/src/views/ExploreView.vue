@@ -1,24 +1,34 @@
 <script setup lang="ts">
 import { ref, watch, computed, onUnmounted } from 'vue'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import AppIcon from '../components/AppIcon.vue'
 import BookCard from '../components/BookCard.vue'
 import { conditionLabels } from '../data/demo'
 import { searchListings, type SearchResult } from '../api/listings'
-const searchText = ref(''),
-  keyword = ref(''),
-  status = ref(''),
-  condition = ref(''),
-  sort = ref('recent'),
-  edition = ref(''),
-  course = ref(''),
-  major = ref(''),
-  minPrice = ref(''),
-  maxPrice = ref('')
-const advanced = ref(false),
-  includeSupplement = ref(true),
-  page = ref(1),
-  supplementPage = ref(1),
+const route = useRoute()
+const router = useRouter()
+const queryText = (key: string, fallback = '') =>
+  typeof route.query[key] === 'string' ? String(route.query[key]) : fallback
+const queryPage = (key: string) => {
+  const value = Number(queryText(key, '1'))
+  return Number.isInteger(value) && value > 0 && value <= 1000000 ? value : 1
+}
+const searchText = ref(queryText('q')),
+  keyword = ref(queryText('q')),
+  status = ref(queryText('status')),
+  condition = ref(queryText('condition')),
+  sort = ref(queryText('sort', 'recent')),
+  edition = ref(queryText('edition')),
+  course = ref(queryText('course')),
+  major = ref(queryText('major')),
+  minPrice = ref(queryText('minPrice')),
+  maxPrice = ref(queryText('maxPrice'))
+const advanced = ref(
+    Boolean(edition.value || course.value || major.value || minPrice.value || maxPrice.value),
+  ),
+  includeSupplement = ref(queryText('includeSupplement', 'true') !== 'false'),
+  page = ref(queryPage('page')),
+  supplementPage = ref(queryPage('supplementPage')),
   loading = ref(false),
   error = ref('')
 const data = ref<SearchResult | null>(null)
@@ -53,6 +63,17 @@ async function load() {
     supplementPage: String(supplementPage.value),
     size: '12',
   })
+  const query = Object.fromEntries(
+    [...params].filter(
+      ([key, value]) =>
+        value !== '' &&
+        key !== 'size' &&
+        !(key === 'sort' && value === 'recent') &&
+        !(key === 'includeSupplement' && value === 'true') &&
+        !(['page', 'supplementPage'].includes(key) && value === '1'),
+    ),
+  )
+  void router.replace({ query })
   try {
     const result = await searchListings(params)
     if (current === request) data.value = result
@@ -221,9 +242,16 @@ void load()
       <div v-if="error" class="notice notice-error" role="alert">
         {{ error }} <button @click="load">重试</button>
       </div>
-      <button class="button button-secondary" @click="resetFilters">清除筛选</button>
-      <h3 v-if="!loading && !error && results.strict.length">符合筛选条件</h3>
-      <p v-if="!loading && !error && !results.strict.length && results.supplemental.length">没有完全符合筛选条件的教材，以下教材需进一步确认缺失信息。</p>
+      <div class="results-toolbar">
+        <h3>筛选结果</h3>
+        <button class="button button-secondary button-small" @click="resetFilters">清除筛选</button>
+      </div>
+      <h3 class="results-heading" v-if="!loading && !error && results.strict.length">
+        符合筛选条件
+      </h3>
+      <p v-if="!loading && !error && !results.strict.length && results.supplemental.length">
+        没有完全符合筛选条件的教材，以下教材需进一步确认缺失信息。
+      </p>
       <div v-if="!loading && !error && results.strict.length" class="book-grid">
         <BookCard v-for="item in results.strict" :key="item.book.id" :book="item.book" />
       </div>
@@ -249,14 +277,33 @@ void load()
           清除筛选
         </button>
       </div>
-      <nav v-if="data && !loading && !error" aria-label="教材分页" class="component-row">
-        <button :disabled="page <= 1" @click="page--">严格匹配上一页</button
+      <nav
+        v-if="
+          data && !loading && !error && (data.strict.total > 12 || data.supplemental.total > 12)
+        "
+        aria-label="教材分页"
+        class="pagination"
+      >
+        <button class="button button-secondary button-small" :disabled="page <= 1" @click="page--">
+          严格匹配上一页</button
         ><span>第 {{ page }} 页 / {{ data.strict.total }} 本</span
-        ><button :disabled="page * 12 >= data.strict.total" @click="page++">下一页</button>
+        ><button
+          class="button button-secondary button-small"
+          :disabled="page * 12 >= data.strict.total"
+          @click="page++"
+        >
+          下一页
+        </button>
         <template v-if="includeSupplement && data.supplemental.total"
-          ><button :disabled="supplementPage <= 1" @click="supplementPage--">补充结果上一页</button
+          ><button
+            class="button button-secondary button-small"
+            :disabled="supplementPage <= 1"
+            @click="supplementPage--"
+          >
+            补充结果上一页</button
           ><span>第 {{ supplementPage }} 页 / {{ data.supplemental.total }} 本</span
           ><button
+            class="button button-secondary button-small"
             :disabled="supplementPage * 12 >= data.supplemental.total"
             @click="supplementPage++"
           >

@@ -12,6 +12,7 @@ import { useAuthStore } from '../stores/auth'
 import { ApiError } from '../api/http'
 import StatusBadge from '../components/StatusBadge.vue'
 import EmptyState from '../components/EmptyState.vue'
+import AppIcon from '../components/AppIcon.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -103,12 +104,6 @@ async function handle(row: Reservation) {
 
 <template>
   <div class="container interior-page">
-    <RouterLink
-      v-if="detail"
-      class="back-link"
-      :to="{ name: 'my-reservations', query: route.query }"
-      >← 返回我的预约</RouterLink
-    >
     <div class="page-heading">
       <p class="eyebrow">MY RESERVATIONS</p>
       <h1>{{ detail ? '预约详情' : '我的预约' }}</h1>
@@ -126,14 +121,23 @@ async function handle(row: Reservation) {
           {{ key === 'BUYER' ? '我买入的' : '我卖出的' }}
         </button>
       </div>
-      <select
-        aria-label="预约状态"
-        :value="filter"
-        @change="navigate(role, ($event.target as HTMLSelectElement).value)"
-      >
-        <option value="">全部状态</option>
-        <option v-for="(label, key) in statusLabels" :key="key" :value="key">{{ label }}</option>
-      </select>
+      <label class="reservation-status-filter">
+        <span>预约状态</span>
+        <span class="status-select-wrapper">
+          <select
+            class="select-control"
+            aria-label="预约状态"
+            :value="filter"
+            @change="navigate(role, ($event.target as HTMLSelectElement).value)"
+          >
+            <option value="">全部状态</option>
+            <option v-for="(label, key) in statusLabels" :key="key" :value="key">
+              {{ label }}
+            </option>
+          </select>
+          <AppIcon name="chevron" :size="16" />
+        </span>
+      </label>
     </div>
     <p v-if="feedback" role="status" class="notice">{{ feedback }}</p>
     <p v-if="loading" role="status">正在加载预约…</p>
@@ -147,15 +151,24 @@ async function handle(row: Reservation) {
       icon="clock"
     />
     <div v-else class="record-list">
-      <article v-for="row in items" :key="row.id" class="surface record-card">
+      <article
+        v-for="row in items"
+        :key="row.id"
+        class="surface record-card"
+        :class="{ 'reservation-detail-card': detail }"
+      >
         <div class="record-content">
           <p class="record-caption">
-            预约 #{{ row.id }} · {{ buying(row) ? '卖家 ' + row.seller : '买家 ' + row.buyer }}
+            {{ buying(row) ? '卖家 ' + row.seller : '买家 ' + row.buyer }}
           </p>
-          <h2>{{ row.title }} · ¥{{ Number(row.price).toFixed(2) }}</h2>
+          <h2>
+            {{ row.title }} <span class="record-price">¥{{ Number(row.price).toFixed(2) }}</span>
+          </h2>
           <p>申请时间 {{ new Date(row.createdAt).toLocaleString('zh-CN') }}</p>
           <p v-if="row.cancelReason">{{ row.cancelReason }}</p>
-          <RouterLink v-if="detail" :to="'/listings/' + row.listingId">查看教材</RouterLink>
+          <RouterLink v-if="detail" class="text-link" :to="'/listings/' + row.listingId"
+            >查看教材</RouterLink
+          >
         </div>
         <StatusBadge :tone="row.status === 'PENDING' ? 'amber' : 'neutral'">{{
           statusLabels[row.status]
@@ -209,10 +222,30 @@ async function handle(row: Reservation) {
 .controls {
   justify-content: space-between;
 }
-select {
-  padding: 10px 16px;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
+.reservation-status-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+.status-select-wrapper {
+  position: relative;
+}
+.status-select-wrapper .select-control {
+  width: auto;
+  min-width: 150px;
+  min-height: 46px;
+  appearance: none;
+  padding-right: 42px;
+}
+.status-select-wrapper > svg {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--color-primary);
 }
 .record-content {
   overflow-wrap: anywhere;

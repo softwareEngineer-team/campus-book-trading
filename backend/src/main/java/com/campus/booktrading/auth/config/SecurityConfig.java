@@ -81,7 +81,8 @@ public class SecurityConfig {
                                 "/api/v1/system/status",
                                 "/api/v1/auth/csrf",
                                 "/api/v1/listings",
-                                "/api/v1/listings/*"
+                                "/api/v1/listings/*",
+                                "/api/v1/images/*"
                         ).permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/login").permitAll()
                         .requestMatchers(

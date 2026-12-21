@@ -125,8 +125,8 @@ class ListingQueriesTest {
         seller);
     // JDBC fixtures bypass MyBatis; clear the previous request's local query cache.
     sqlSession.clearCache();
-    assertNotNull(controller.detail(id, buyerUser).data());
-    assertNotNull(controller.detail(id, new CurrentUser(seller, "卖家", "STUDENT", "NORMAL")).data());
+    assertNotNull(controller.detail(id, buyerUser).getBody().data());
+    assertNotNull(controller.detail(id, new CurrentUser(seller, "卖家", "STUDENT", "NORMAL")).getBody().data());
     assertEquals(
         ErrorCode.ACCESS_DENIED,
         assertThrows(

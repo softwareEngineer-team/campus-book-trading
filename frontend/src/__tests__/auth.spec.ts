@@ -65,9 +65,10 @@ describe('登录与会话', () => {
         method: 'POST',
         credentials: 'same-origin',
         body: JSON.stringify({ email: '123@tongji.edu.cn', password: 'test only' }),
-        headers: expect.objectContaining({ 'X-XSRF-TOKEN': csrf.token }),
+
       }),
     ])
+    expect(new Headers(fetchMock.mock.calls[1]?.[1]?.headers).get('X-XSRF-TOKEN')).toBe(csrf.token)
     reply(student)
     await auth.restore()
     reply({ ...csrf, token: 'next' })
@@ -81,7 +82,7 @@ describe('登录与会话', () => {
       '/api/v1/auth/csrf',
       '/api/v1/auth/logout',
     ])
-    expect(fetchMock.mock.calls[4]?.[1]?.headers).toMatchObject({ 'X-XSRF-TOKEN': 'next' })
+    expect(new Headers(fetchMock.mock.calls[4]?.[1]?.headers).get('X-XSRF-TOKEN')).toBe('next')
   })
 
   it('退出失败保留用户并展示错误，会话失效后清除用户', async () => {
