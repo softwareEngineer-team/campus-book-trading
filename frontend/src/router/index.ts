@@ -24,6 +24,11 @@ const router = createRouter({
       meta: { title: '发布教材', requiresAuth: true },
     },
     {
+      path: '/me/listings/:id/edit', name: 'edit-listing',
+      component: () => import('../views/PublishView.vue'), props: true,
+      meta: { title: '编辑教材', requiresAuth: true },
+    },
+    {
       path: '/login',
       name: 'login',
       component: () => import('../views/LoginView.vue'),
@@ -32,8 +37,7 @@ const router = createRouter({
     {
       path: '/me/listings',
       name: 'my-listings',
-      component: () => import('../views/WorkspaceView.vue'),
-      props: { section: 'listings' },
+      component: () => import('../views/MyListingsView.vue'),
       meta: { title: '我的教材', requiresAuth: true },
     },
     {

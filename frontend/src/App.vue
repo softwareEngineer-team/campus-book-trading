@@ -2,6 +2,7 @@
 import { ref, watch } from 'vue'
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import AppIcon from './components/AppIcon.vue'
+import PageBack from './components/PageBack.vue'
 import { useAuthStore } from './stores/auth'
 
 const route = useRoute()
@@ -84,6 +85,7 @@ const navigation = [
           <AppIcon name="close" :size="14" />
         </button>
       </div>
+      <PageBack />
       <RouterView />
     </main>
     <footer class="site-footer">

@@ -11,3 +11,4 @@
 .DS_Store
 Thumbs.db
 .idea/
+/backend/data/

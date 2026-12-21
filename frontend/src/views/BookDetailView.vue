@@ -11,7 +11,6 @@ import { ApiError } from '../api/http'
 
 const auth = useAuthStore()
 const route = useRoute()
-
 const book = ref<Listing | null>(null)
 const loading = ref(false)
 const error = ref('')
@@ -79,11 +78,6 @@ onUnmounted(() => {
 
 <template>
   <div class="container interior-page">
-    <RouterLink class="back-link" to="/">
-      <AppIcon name="back" :size="16" />
-      返回教材广场
-    </RouterLink>
-
     <p v-if="loading" role="status">正在加载教材…</p>
 
     <div v-if="error" class="notice notice-error" role="alert">
@@ -167,6 +161,18 @@ onUnmounted(() => {
           {{ book.description || '卖家暂未填写使用情况说明。' }}
         </p>
 
+        <RouterLink
+          v-if="book.canEdit"
+          class="button button-secondary"
+          :to="{ name: 'edit-listing', params: { id: book.id }, query: route.query }"
+          >编辑教材</RouterLink
+        >
+        <RouterLink
+          v-if="book.sellerId === auth.user?.id"
+          to="/me/listings"
+          class="button button-secondary"
+          >我的教材</RouterLink
+        >
         <p v-if="feedback" class="notice notice-error" role="alert">{{ feedback }}</p>
         <RouterLink
           v-if="book.activeReservationId"
