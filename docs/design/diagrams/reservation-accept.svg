@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="950" viewBox="0 0 1260 950" role="img" aria-label="接受预约的事务协作">
+<title>接受预约的事务协作</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#526d5c"/></marker></defs>
+<rect width="1260" height="950" fill="white"/>
+<style>text{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#25382f}.label{font-size:16px;fill:#647568}</style>
+<text x="630.0" y="36" text-anchor="middle" font-size="25" font-weight="600">接受预约的事务协作</text>
+<rect x="40" y="75" width="200" height="65" rx="12" fill="#eef4ef" stroke="#b5c6ba" stroke-width="1.5"/>
+<text x="140.0" y="113.5" text-anchor="middle" font-size="18">卖家页面</text>
+<path d="M140,140 V850" stroke="#b5c6ba" stroke-dasharray="5 5"/>
+<rect x="340" y="75" width="200" height="65" rx="12" fill="#eef4ef" stroke="#b5c6ba" stroke-width="1.5"/>
+<text x="440.0" y="113.5" text-anchor="middle" font-size="18">预约接口</text>
+<path d="M440,140 V850" stroke="#b5c6ba" stroke-dasharray="5 5"/>
+<rect x="660" y="75" width="200" height="65" rx="12" fill="#eef4ef" stroke="#b5c6ba" stroke-width="1.5"/>
+<text x="760.0" y="113.5" text-anchor="middle" font-size="18">预约服务</text>
+<path d="M760,140 V850" stroke="#b5c6ba" stroke-dasharray="5 5"/>
+<rect x="1000" y="75" width="200" height="65" rx="12" fill="#eef4ef" stroke="#b5c6ba" stroke-width="1.5"/>
+<text x="1100.0" y="113.5" text-anchor="middle" font-size="18">数据库</text>
+<path d="M1100,140 V850" stroke="#b5c6ba" stroke-dasharray="5 5"/>
+<rect x="640" y="225" width="570" height="465" rx="10" fill="#eef4ef" fill-opacity="0.6" stroke="#b5c6ba"/>
+<path d="M140,180 L440,180" fill="none" stroke="#526d5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="290.0" y="171.0" text-anchor="middle" font-size="15">提交接受预约请求</text>
+<path d="M440,220 L760,220" fill="none" stroke="#526d5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="600.0" y="211.0" text-anchor="middle" font-size="15">调用接受预约用例</text>
+<path d="M760,285 L1100,285" fill="none" stroke="#526d5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="930.0" y="276.0" text-anchor="middle" font-size="15">开始事务，取得统一业务写锁</text>
+<path d="M760,365 L1100,365" fill="none" stroke="#526d5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="930.0" y="356.0" text-anchor="middle" font-size="15">重新检查身份、账号、预约及教材</text>
+<path d="M760,445 L1100,445" fill="none" stroke="#526d5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="930.0" y="436.0" text-anchor="middle" font-size="15">目标预约改已确认，教材改已预约</text>
+<path d="M760,525 L1100,525" fill="none" stroke="#526d5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="930.0" y="516.0" text-anchor="middle" font-size="15">取消其他待确认预约并记录原因</text>
+<path d="M760,605 L1100,605" fill="none" stroke="#526d5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="930.0" y="596.0" text-anchor="middle" font-size="15">写入接受与自动取消通知</text>
+<path d="M760,665 L1100,665" fill="none" stroke="#526d5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="930.0" y="656.0" text-anchor="middle" font-size="15">提交事务</text>
+<path d="M760,755 L440,755" fill="none" stroke="#526d5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="600.0" y="746.0" text-anchor="middle" font-size="15">返回更新后的预约</text>
+<path d="M440,815 L140,815" fill="none" stroke="#526d5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="290.0" y="806.0" text-anchor="middle" font-size="15">刷新状态和允许操作</text>
+<text x="925" y="720" text-anchor="middle" font-size="17">任一步失败：整个事务回滚</text>
+<text x="630" y="910" text-anchor="middle" font-size="16">数据库唯一约束防止重复有效预约和重复确认；SMTP发送不在本事务中执行。</text>
+</svg>

@@ -1,0 +1,22 @@
+---
+title: 接受预约的事务协作
+---
+sequenceDiagram
+  participant UI as 卖家页面
+  participant C as 预约接口
+  participant S as 预约服务
+  participant DB as 数据库
+  UI->>C: 提交接受预约请求
+  C->>S: 调用接受预约用例
+  rect rgb(238,244,239)
+    S->>DB: 开始事务并取得统一业务写锁
+    S->>DB: 重读身份、双方账号、预约及教材
+    S->>DB: 确认目标预约并更新教材为已预约
+    S->>DB: 取消其他待确认预约并记录原因
+    S->>DB: 写入接受及自动取消通知
+    S->>DB: 提交事务
+    Note over S,DB: 任一步失败则整体回滚，唯一约束防止重复确认
+  end
+  S-->>C: 更新后的预约
+  C-->>UI: 刷新状态和允许操作
+  Note over S,DB: SMTP发送在事务提交后执行

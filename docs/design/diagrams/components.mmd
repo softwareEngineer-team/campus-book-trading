@@ -1,0 +1,21 @@
+---
+title: 业务构件协作
+---
+flowchart TB
+  UI[Vue业务页面] --> API[会话/CSRF检查及各模块Controller]
+  API --> Auth[账号认证服务]
+  API --> Manage[教材管理服务]
+  API --> Query[教材查询服务]
+  API --> Reservation[预约交易服务]
+  API --> Chat[私聊服务]
+  API --> Govern[平台治理服务]
+  API --> Notify[邮件通知服务]
+  Auth --> Data[(PostgreSQL与图片持久化目录)]
+  Manage --> Data
+  Query --> Data
+  Reservation --> Data
+  Chat --> Data
+  Govern --> Data
+  Notify --> Data
+  Data --> Worker[后台任务读取已提交通知]
+  Worker --> SMTP[外部SMTP服务]

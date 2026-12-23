@@ -1,0 +1,12 @@
+---
+title: 系统部署结构
+---
+flowchart TB
+  Client[学生及管理员浏览器] -->|HTTPS 443| Nginx
+  subgraph Server[单台应用服务器：Docker Compose]
+    Nginx[Nginx：Vue构建文件和反向代理] -->|HTTP 8080 /api| App[Spring Boot：业务API、图片鉴权与后台任务]
+    App -->|数据库连接 5432| DB[(PostgreSQL)]
+    App -.->|读写| Images[图片持久化目录]
+    DB -.->|挂载| Volume[数据库数据卷]
+  end
+  App -->|SMTP加密连接| Mail[外部邮件服务]

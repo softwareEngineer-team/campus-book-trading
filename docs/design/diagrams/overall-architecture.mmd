@@ -1,0 +1,42 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Microsoft YaHei, Segoe UI, sans-serif", "fontSize": "14px", "lineColor": "#94a3b8", "textColor": "#1e293b", "primaryTextColor": "#1e293b", "edgeLabelBackground": "#ffffff", "clusterBkg": "#f8fafc", "clusterBorder": "#cbd5e1"}, "flowchart": {"curve": "basis", "nodeSpacing": 32, "rankSpacing": 40, "padding": 18}}}%%
+flowchart TB
+    Frontend("用户访问 · Vue 3 + TypeScript<br/>教材广场 / 个人管理 / 预约私聊 / 管理后台")
+    Entry("统一入口 · Nginx<br/>HTTPS / 静态资源 / 反向代理")
+
+    subgraph Backend["后端应用 · Spring Boot 模块化单体"]
+        direction TB
+        API("接口层<br/>身份认证 / 权限拦截 / 参数校验 / 统一响应")
+        Services("应用服务层<br/>账号认证 · 教材检索 · 教材管理<br/>预约交易 · 文字私聊 · 平台治理")
+        Rules("业务规则层<br/>对象权限 / 状态转换 / 跨模块联动 / 事务控制")
+        Data("数据访问层 · MyBatis<br/>业务查询 / 数据锁定 / 持久化")
+        Support("基础设施层<br/>邮件通知 / 图片管理 / 会话与日志<br/>后台任务：通知发送 · 到期解封 · 资源清理")
+
+        API --> Services --> Rules --> Data
+        Services -.->|"调用公共能力"| Support
+        Support -.->|"到期解封"| Rules
+        Support -.->|"任务及结果持久化"| Data
+    end
+
+    DB[("PostgreSQL<br/>业务数据 · 会话 · 通知任务")]
+    Storage[("图片存储<br/>持久化目录")]
+    SMTP("外部邮件服务<br/>SMTP")
+
+    Frontend -->|"HTTPS"| Entry
+    Entry -->|"API / 轮询 / 受控图片"| API
+    Data --> DB
+    Support --> Storage
+    Support --> SMTP
+
+    classDef access fill:#eff6ff,stroke:#60a5fa,color:#1e3a8a,stroke-width:1.5px;
+    classDef application fill:#ecfeff,stroke:#22d3ee,color:#155e75,stroke-width:1.5px;
+    classDef domain fill:#f5f3ff,stroke:#a78bfa,color:#5b21b6,stroke-width:1.5px;
+    classDef infrastructure fill:#fff7ed,stroke:#fb923c,color:#9a3412,stroke-width:1.5px;
+    classDef persistence fill:#f0fdf4,stroke:#4ade80,color:#166534,stroke-width:1.5px;
+    classDef external fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-width:1.5px;
+    class Frontend,Entry access;
+    class API,Services application;
+    class Rules domain;
+    class Support infrastructure;
+    class Data,DB,Storage persistence;
+    class SMTP external;
+    style Backend fill:#f8fafc,stroke:#cbd5e1,stroke-width:1px;

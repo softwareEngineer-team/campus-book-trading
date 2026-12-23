@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="860" viewBox="0 0 1300 860" role="img" aria-label="系统部署结构">
+<title>系统部署结构</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#526d5c"/></marker></defs>
+<rect width="1300" height="860" fill="white"/>
+<style>text{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#25382f}.label{font-size:16px;fill:#647568}</style>
+<text x="650.0" y="36" text-anchor="middle" font-size="25" font-weight="600">系统部署结构</text>
+<rect x="260" y="70" width="500" height="90" rx="12" fill="#eef4ef" stroke="#b5c6ba" stroke-width="1.5"/>
+<text x="510.0" y="108.0" text-anchor="middle" font-size="18">学生及管理员设备</text>
+<text x="510.0" y="134.0" text-anchor="middle" font-size="15">浏览器加载Vue页面</text>
+<rect x="70" y="230" width="820" height="550" rx="18" fill="#fafcf9" stroke="#b5c6ba" stroke-width="2"/>
+<text x="480" y="260" text-anchor="middle" font-size="21">单台应用服务器 · Docker Compose</text>
+<rect x="120" y="300" width="720" height="80" rx="12" fill="#eef4ef" stroke="#b5c6ba" stroke-width="1.5"/>
+<text x="480.0" y="333.0" text-anchor="middle" font-size="18">Nginx</text>
+<text x="480.0" y="359.0" text-anchor="middle" font-size="15">Vue构建文件 · HTTPS 443入口 · /api请求转发</text>
+<path d="M510,160 L510,195 L820,195 L820,300" fill="none" stroke="#526d5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="665.0" y="185.0" text-anchor="middle" font-size="15">HTTPS 443</text>
+<rect x="120" y="460" width="310" height="90" rx="12" fill="#eef4ef" stroke="#b5c6ba" stroke-width="1.5"/>
+<text x="275.0" y="498.0" text-anchor="middle" font-size="18">Spring Boot应用</text>
+<text x="275.0" y="524.0" text-anchor="middle" font-size="15">业务API · 图片鉴权 · 后台任务</text>
+<rect x="530" y="460" width="310" height="90" rx="12" fill="#eef4ef" stroke="#b5c6ba" stroke-width="1.5"/>
+<text x="685.0" y="498.0" text-anchor="middle" font-size="18">PostgreSQL</text>
+<text x="685.0" y="524.0" text-anchor="middle" font-size="15">业务数据 · 会话 · 通知任务</text>
+<path d="M275,380 L275,460" fill="none" stroke="#526d5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="275.0" y="411.0" text-anchor="middle" font-size="15">HTTP 8080</text>
+<path d="M430,505 L530,505" fill="none" stroke="#526d5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="480.0" y="496.0" text-anchor="middle" font-size="15">5432</text>
+<rect x="120" y="660" width="310" height="70" rx="12" fill="#eef4ef" stroke="#b5c6ba" stroke-width="1.5"/>
+<text x="275.0" y="701.0" text-anchor="middle" font-size="18">图片持久化目录</text>
+<rect x="530" y="660" width="310" height="70" rx="12" fill="#eef4ef" stroke="#b5c6ba" stroke-width="1.5"/>
+<text x="685.0" y="701.0" text-anchor="middle" font-size="18">数据库数据卷</text>
+<path d="M275,550 L275,660" fill="none" stroke="#526d5c" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<text x="275.0" y="596.0" text-anchor="middle" font-size="15">读写</text>
+<path d="M685,550 L685,660" fill="none" stroke="#526d5c" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<text x="685.0" y="596.0" text-anchor="middle" font-size="15">挂载</text>
+<rect x="980" y="460" width="260" height="90" rx="12" fill="#eef4ef" stroke="#b5c6ba" stroke-width="1.5"/>
+<text x="1110.0" y="498.0" text-anchor="middle" font-size="18">外部邮件服务</text>
+<text x="1110.0" y="524.0" text-anchor="middle" font-size="15">SMTP加密连接</text>
+<path d="M430,520 L470,520 L470,600 L1110,600 L1110,550" fill="none" stroke="#526d5c" marker-end="url(#arrow)"/>
+<text x="1000" y="630" text-anchor="middle" font-size="15">邮件参数由部署配置提供</text>
+<text x="650" y="825" text-anchor="middle" font-size="16">后端与数据库仅在内部网络通信；数据库和图片持久化保存，容器替换不删除业务数据。</text>
+</svg>

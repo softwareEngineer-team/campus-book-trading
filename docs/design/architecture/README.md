@@ -2,7 +2,7 @@
 
 ## 1. 文件与阅读方式
 
-- [总体架构图 SVG](images/system-architecture.svg) / [PNG](images/system-architecture.png)：展示访问入口、后端模块、逻辑分层及外部依赖。
+- [总体架构图 SVG](images/system-architecture.svg)：展示访问入口、后端模块、逻辑分层及外部依赖。
 - [Draw.io 源文件](architecture.drawio)：包含“系统总体架构”和“目标部署架构”两个可编辑页面。
 
 SVG 适合放大查看或插入报告。用 Draw.io 打开源文件后，可编辑修改架构图，修改后应同步导出同名 SVG/PNG。图片是源文件的展示版本。
