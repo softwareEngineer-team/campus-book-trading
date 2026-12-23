@@ -1,0 +1,5 @@
+flowchart LR
+    Guest[访客] -->|公开查询| System[校园二手教材交易管理系统]
+    Student[学生] <-->|账号、教材、预约、私聊、举报| System
+    Admin[管理员] <-->|审核与治理| System
+    System <-->|SMTP 邮件请求及结果| Mail[外部邮件服务]

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1050" viewBox="0 0 1100 1050" role="img" aria-label="教材检索与补充展示">
+<title>教材检索与补充展示</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#526d5c"/></marker></defs>
+<rect width="1100" height="1050" fill="white"/>
+<style>text{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#25382f}.label{font-size:16px;fill:#647568}</style>
+<text x="550.0" y="36" text-anchor="middle" font-size="25" font-weight="600">教材检索与补充展示</text>
+<rect x="220" y="80" width="660" height="80" rx="12" fill="#eef4ef" stroke="#b5c6ba" stroke-width="1.5"/>
+<text x="550.0" y="113.0" text-anchor="middle" font-size="18">读取关键词和筛选条件</text>
+<text x="550.0" y="139.0" text-anchor="middle" font-size="15">只查询ON_SALE和RESERVED</text>
+<rect x="220" y="210" width="660" height="75" rx="12" fill="#eef4ef" stroke="#b5c6ba" stroke-width="1.5"/>
+<text x="550.0" y="253.5" text-anchor="middle" font-size="18">名称、价格、成色、交易状态须全部匹配</text>
+<path d="M550,160 L550,210" fill="none" stroke="#526d5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="220" y="335" width="660" height="80" rx="12" fill="#eef4ef" stroke="#b5c6ba" stroke-width="1.5"/>
+<text x="550.0" y="368.0" text-anchor="middle" font-size="18">检查所选版本、课程、专业</text>
+<text x="550.0" y="394.0" text-anchor="middle" font-size="15">已填写但不匹配则排除；未填写则记录缺失</text>
+<path d="M550,285 L550,335" fill="none" stroke="#526d5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="220" y="465" width="660" height="65" rx="12" fill="#eef4ef" stroke="#b5c6ba" stroke-width="1.5"/>
+<text x="550.0" y="503.5" text-anchor="middle" font-size="18">计算所选字段的缺失数量 m</text>
+<path d="M550,415 L550,465" fill="none" stroke="#526d5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="80" y="610" width="420" height="100" rx="12" fill="#eef4ef" stroke="#b5c6ba" stroke-width="1.5"/>
+<text x="290.0" y="653.0" text-anchor="middle" font-size="18">严格匹配：m = 0</text>
+<text x="290.0" y="679.0" text-anchor="middle" font-size="15">按所选价格顺序或默认最新排列</text>
+<rect x="600" y="610" width="420" height="100" rx="12" fill="#eef4ef" stroke="#b5c6ba" stroke-width="1.5"/>
+<text x="810.0" y="653.0" text-anchor="middle" font-size="18">补充展示：m &gt; 0且开启补充</text>
+<text x="810.0" y="679.0" text-anchor="middle" font-size="15">按缺失数量升序，再按编号倒序</text>
+<path d="M550,530 L550,570 L290,570 L290,610" fill="none" stroke="#526d5c" marker-end="url(#arrow)"/>
+<path d="M550,530 L550,570 L810,570 L810,610" fill="none" stroke="#526d5c" marker-end="url(#arrow)"/>
+<rect x="80" y="770" width="420" height="65" rx="12" fill="#eef4ef" stroke="#b5c6ba" stroke-width="1.5"/>
+<text x="290.0" y="808.5" text-anchor="middle" font-size="18">独立统计总数并分页</text>
+<rect x="600" y="770" width="420" height="65" rx="12" fill="#eef4ef" stroke="#b5c6ba" stroke-width="1.5"/>
+<text x="810.0" y="808.5" text-anchor="middle" font-size="18">独立统计总数并分页</text>
+<path d="M290,710 L290,770" fill="none" stroke="#526d5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M810,710 L810,770" fill="none" stroke="#526d5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="220" y="920" width="660" height="65" rx="12" fill="#eef4ef" stroke="#b5c6ba" stroke-width="1.5"/>
+<text x="550.0" y="958.5" text-anchor="middle" font-size="18">分别返回两区结果，并标注补充项缺失字段</text>
+<path d="M290,835 L290,880 L550,880 L550,920 M810,835 L810,880 L550,880" fill="none" stroke="#526d5c" marker-end="url(#arrow)"/>
+<text x="550" y="1020" text-anchor="middle" font-size="15">关闭补充展示时，补充区为空；缺失多个字段也可补充，明确不匹配的记录始终排除。</text>
+</svg>
