@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ReportForm from '../components/ReportForm.vue'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import {
@@ -188,6 +189,15 @@ async function handle(row: Reservation) {
           >
             {{ buying(row) ? '取消预约' : '拒绝预约' }}
           </button>
+          <ReportForm
+            v-if="detail"
+            label="举报交易对方"
+            :target="{
+              targetType: 'USER',
+              reservationId: row.id,
+              targetUserId: buying(row) ? row.sellerId : row.buyerId,
+            }"
+          />
         </div>
       </article>
       <div v-if="!detail && pages > 1" class="controls">
