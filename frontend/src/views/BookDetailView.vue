@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ReportForm from '../components/ReportForm.vue'
 import { ref, watch, onUnmounted } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import AppIcon from '../components/AppIcon.vue'
@@ -204,6 +205,16 @@ onUnmounted(() => {
         >
           {{ applying ? '正在申请…' : '申请预约' }}
         </button>
+        <ReportForm
+          v-if="
+            auth.user &&
+            auth.user.id !== book.sellerId &&
+            ['ON_SALE', 'RESERVED'].includes(book.status)
+          "
+          :key="book.id"
+          label="举报教材"
+          :target="{ targetType: 'LISTING', targetListingId: book.id }"
+        />
       </section>
     </div>
 

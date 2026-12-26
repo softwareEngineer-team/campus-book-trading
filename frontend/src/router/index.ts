@@ -56,7 +56,6 @@ const router = createRouter({
       path: '/me/reports',
       name: 'my-reports',
       component: () => import('../views/WorkspaceView.vue'),
-      props: { section: 'reports' },
       meta: { title: '我的举报', requiresAuth: true },
     },
     {
