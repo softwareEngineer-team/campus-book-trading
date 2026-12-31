@@ -312,7 +312,7 @@ ResolveInput为{result:SUBSTANTIATED或UNSUBSTANTIATED,resolutionNote,actions?:[
 
 MailGateway.send(to,subject,text,deadline)返回{outcome:ACCEPTED/FAILED/UNKNOWN,providerMessageId?,errorCode?}。to必须来自已验证流程或业务关联，subject≤200字符、正文仅含所需信息，不发送密码/验证码以外的认证秘密或完整聊天正文。SMTP服务商、域名和认证参数经项目组确认后由部署配置提供，不写入文档或仓库凭据。
 
-验证码由EmailCodeService管理发送状态；业务邮件由NotificationWorker处理持久化任务。ACCEPTED只代表邮件服务接受，不能展示为已送达；失败/未知不回滚业务。验证邮件超时恢复、通知重试与领取令牌见系统设计说明书第12.2、12.8节。
+验证码由EmailCodeService管理发送状态；业务邮件由NotificationWorker处理持久化任务。ACCEPTED只代表邮件服务接受，不能展示为已送达；失败/未知不回滚业务。验证邮件超时恢复、通知重试与领取令牌见系统设计说明书 v1.0 第5.1节（验证码发送与超时恢复）、第5.7节（业务通知重试与领取令牌）。
 
 ## 接口验证与版本记录
 
